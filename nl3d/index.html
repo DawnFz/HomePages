@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4e9"><title>奶龙的海岸骑行 · 3D 观察台</title>
+<style>
+:root{color-scheme:light;--ink:#284f48;--quiet:#526c60;--dim:#667566;--line:#c7cbb8;--paper:#f7f4e9;--card:#fffdf3;--tangerine:#a85033;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(ellipse at 2% 2%,#fff7deaa,transparent 49%),radial-gradient(#9c9e7f35 .65px,transparent .85px) 0 0/5px 5px,var(--paper);min-height:100vh}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #b65f38;outline-offset:3px}button:hover{filter:brightness(.975)}svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.sheet{max-width:1350px;width:calc(100% - clamp(24px,7.2vw,108px));margin:clamp(15px,2vw,30px) auto 15px}.flex,.mast,.brand,.pub,.intro,.folio-id,.corner,.play,.transport,.playback,.speed,.heading,.view-option,.zoom-heading,.zoom-control,.side-action,.note-head,.end,.live-readout{display:flex;align-items:center}.mast{justify-content:space-between;border-bottom:1px solid #a9b6a6;padding-bottom:11px}.brand{gap:10px;letter-spacing:.1em;font-size:16px;font-weight:800}.brand svg{width:32px;height:32px}.brand small,.pub b,.kicker,.section-code,.code,.stamp,.azimuth,.engine,.mono{font:600 10px var(--mono);letter-spacing:.13em}.brand small{border-left:1px solid var(--line);padding-left:12px;color:var(--quiet)}.pub{gap:9px;color:var(--quiet);font-size:12px;letter-spacing:.09em}.pub b{font-size:10px;border:1px solid #abb8a6;border-radius:4px;padding:4px 7px}.intro{justify-content:space-between;gap:16px;padding:clamp(16px,2.1vw,29px) 0 clamp(14px,1.6vw,23px)}.kicker,.note-head{color:var(--tangerine)}.kicker{display:flex;align-items:center;gap:9px;font-size:10px}.kicker:before{content:"";width:24px;height:2px;background:currentColor}h1{display:flex;align-items:center;gap:12px;margin:6px 0 0;font-size:clamp(31px,3.65vw,54px);font-weight:850;letter-spacing:-.055em;line-height:1.15}.tag{font:700 12px var(--mono);letter-spacing:.035em;border-radius:5px;padding:5px 7px;background:#f3d47c;border:1px solid #ceb369;color:#554c31;transform:rotate(-5deg)}.folio-id{gap:10px;color:var(--quiet);font-size:12px;letter-spacing:.08em}.folio-id:before{content:"";width:35px;border-top:1px solid #92a28f}.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(205px,20.5vw,270px);gap:15px}.viewer,.panel{border:1px solid #b9c4b0;border-radius:17px;background:var(--card);box-shadow:0 3px 0 #d7d8c6,0 10px 27px #455f4310}.viewer{padding:7px 7px 0;margin:0;min-width:0;overflow:hidden}.stage{position:relative;isolation:isolate;overflow:hidden;border-radius:11px;aspect-ratio:1.72;min-height:338px;max-height:620px;background:radial-gradient(ellipse at 48% 31%,#fcf4d6 0%,#ebedda 38%,#d9e6da 72%,#c6dcd0 100%)}.stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.29;background-image:radial-gradient(#8ca18d .63px,transparent .8px);background-size:6px 6px;mask-image:linear-gradient(90deg,#000,transparent 45%,#000)}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #688c772f;border-radius:inherit}.shadow{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at center,#506e5f50 0%,#647d614a 34%,#637c6033 53%,#798d6c11 66%,transparent 75%);filter:blur(3px)}#model{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#model:focus-visible{outline-offset:-4px}#model.dragging{cursor:grabbing}.corner{position:absolute;pointer-events:none;gap:7px;color:#486c5d}.top-left{top:14px;left:15px}.top-right{top:14px;right:15px}.bottom-left{left:15px;bottom:12px}.bottom-right{right:15px;bottom:12px}.stamp{background:#ffffeb99;border:1px solid #77967f70;border-radius:20px;padding:4px 8px;font-size:9px;letter-spacing:.1em}.stamp:before{content:"";width:6px;height:6px;border-radius:50%;background:#ac6d42;margin-right:1px}.corner .code{font-size:9px;letter-spacing:.14em}.azimuth{font-size:10px;letter-spacing:.045em}.dial{width:26px;height:26px}.drag-cue{font-size:11px;letter-spacing:.045em}.drag-cue .icon{width:16px;height:16px}.transport{padding:12px 9px;justify-content:space-between;gap:12px;min-height:62px}.playback{gap:12px}.play{border-radius:24px;background:var(--ink);color:#fffbe8;gap:7px;min-height:36px;padding:7px 14px;font-size:12px;font-weight:650;white-space:nowrap}.play svg{width:13px;height:13px;color:#f6d578}.live-readout{gap:6px;color:var(--quiet);font:600 11px var(--mono);font-variant-numeric:tabular-nums}.live-readout:before{content:"";width:6px;height:6px;border-radius:50%;background:#89a675}.live-readout.still:before{background:#b6b59f}.speed{padding:3px;gap:2px;background:#eff0e3;border:1px solid #d0d8c6;border-radius:24px}.speed button{min-width:40px;min-height:29px;padding:3px 8px;background:transparent;border-radius:18px;font:600 11px var(--mono)}.speed button[aria-pressed=true]{background:#f5d987;box-shadow:inset 0 0 0 1px #dfbf73;color:#564c30}.panel{display:flex;flex-direction:column;padding:clamp(14px,1.55vw,23px);min-width:0}.panel-header{padding-bottom:14px;border-bottom:1px solid #d4d8c8}.heading{justify-content:space-between;margin:5px 0 0}.heading h2{margin:0;font-size:25px;letter-spacing:-.02em}.heading svg{width:26px;height:26px;color:#91a28c}.section-code{font-size:9px;color:var(--tangerine)}.panel section{padding-top:15px}.panel h3,.zoom-heading label{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.07em}.views{display:grid;grid-template-columns:1fr 1fr;gap:6px}.view-option{justify-content:center;gap:7px;border:1px solid #c7d0bc;border-radius:7px;background:#f8f8ed;min-height:35px;font-size:12px;font-weight:600}.view-option .icon{width:17px;height:17px}.view-option[aria-pressed=true]{background:#dce6cd;border-color:#91aa8f;color:#305747}.zoom-heading,.zoom-control,.side-action,.note-head,.end{justify-content:space-between}.zoom-heading label{margin:0}.zoom-heading output{font:600 11px var(--mono);color:var(--quiet)}.zoom-control{gap:8px;margin-top:7px}.zoom-step{width:28px;height:28px;border-radius:6px;border:1px solid #cad2bf;background:#f8f8ed;font:600 16px var(--mono)}input[type=range]{display:block;min-width:20px;width:100%;margin:0;accent-color:#527d66;cursor:pointer}.actions{display:flex;gap:7px;flex-wrap:wrap}.side-action{gap:7px;flex:1 1 100%;min-height:32px;padding:5px 9px;border-radius:6px;border:1px solid #d0d7c5;background:#faf9ee;font-size:12px}.side-action .flex{gap:7px}.side-action .icon{width:16px;height:16px}.switch{position:relative;width:25px;height:15px;background:#c6cfbd;border-radius:12px}.switch:before{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:100%;background:#fffbea}.side-action[aria-pressed=true] .switch{background:#6d9379}.side-action[aria-pressed=true] .switch:before{transform:translateX(10px)}.panel section.notes{padding:13px 10px 10px;margin-top:auto;position:relative}.notes:before{content:"";position:absolute;inset:12px 0 0;border-left:2px solid #d6ad69;background:#f6edcf75;border-radius:0 4px 4px 0;z-index:0}.note-head,.notes p{position:relative}.note-head{margin:4px 0 5px;font:600 10px var(--mono);letter-spacing:.1em}.note-head span:last-child{font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.05em}.notes p{margin:0;font-size:12px;line-height:1.65;color:#4c6658}.end{gap:10px;padding:13px 2px 0;color:var(--quiet);font-size:11px;line-height:1.6}.end b{color:var(--tangerine);margin-right:7px}.engine{font-size:9px;letter-spacing:.1em}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.failure{position:absolute;left:10%;right:10%;top:40%;padding:12px;text-align:center;border:1px solid #c2c8b4;border-radius:7px;background:#fffbea;font-size:13px;line-height:1.65}
+@media(min-width:1500px){.layout{grid-template-columns:minmax(0,1fr) 278px}.panel section{padding-top:21px}.stage{aspect-ratio:1.78}}
+@media(max-width:900px){.sheet{width:calc(100% - 30px)}.layout{gap:10px;grid-template-columns:minmax(0,1fr) 204px}.panel{padding:13px}.panel-header{padding-bottom:9px}.panel section{padding-top:11px}.stage{aspect-ratio:1.42;min-height:360px}.live-readout{display:none}.drag-cue{font-size:10px}}
+@media(max-width:700px){.sheet{width:calc(100% - 22px);margin-top:10px}.mast{padding-bottom:8px}.brand small{display:none}.intro{padding:13px 1px}.folio-id{display:none}.layout{display:flex;flex-direction:column;gap:12px}.stage{aspect-ratio:1.32;min-height:300px;max-height:none}.viewer{padding:5px 5px 0;border-radius:13px}.transport{min-height:53px;padding:8px 6px}.live-readout{display:flex}.panel{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;padding:12px;border-radius:12px}.panel-header{display:none}.panel section{padding:0}.panel section:first-of-type{grid-column:1;grid-row:1 / span 2}.panel .zoom-block{grid-column:2;grid-row:1;align-self:start}.panel .actions{grid-column:2;grid-row:2;align-self:start;margin-top:0}.panel section.notes{grid-column:1/-1;padding:6px 10px 7px;margin:0}.notes:before{inset:0}.note-head{margin:0 0 2px}.views{gap:4px}.side-action{flex:1 1 auto;font-size:10px;padding:4px 5px}.side-action .icon{display:none}.end .end-hint{display:none}.top-left,.bottom-left{left:10px}.top-right,.bottom-right{right:10px}}
+@media(max-width:450px){h1{font-size:30px;gap:9px}.tag{font-size:10px}.stage{aspect-ratio:.99;min-height:295px}.pub,.brand{gap:6px}.brand{font-size:15px}.brand svg{width:26px;height:26px}.drag-cue .long,.brand small{display:none}.views{gap:4px}.view-option{min-height:31px}.ecc{display:none}.end{font-size:10px}.side-action .flex{gap:4px}.panel{gap:9px}.side-action{gap:4px}.switch{width:22px}.side-action[aria-pressed=true] .switch:before{transform:translateX(7px)}.live-readout{font-size:10px}.rate-option{font-size:10px}.corner .code{font-size:8px}.top-left,.top-right{top:10px}.speed button{min-width:31px;padding:3px 5px}}
+@media(max-width:345px){.live-readout{display:none}.brand small,.top-right{display:none}.sheet{width:calc(100% - 16px)}.panel{grid-template-columns:1fr .96fr}.side-action{min-height:23px}.panel .actions{flex-direction:column}.drag-cue{font-size:9px}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></symbol><symbol id="head-on" viewBox="0 0 24 24"><path d="M6 6h12v12H6zM10 3h4m-2 0v3"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="broadside" viewBox="0 0 24 24"><path d="M4 8h16v9H4zM2 12H.7M22 12h1.3M6 5h4"/></symbol><symbol id="back" viewBox="0 0 24 24"><path d="M6 6h12v12H6zM10 21h4m-2-3v3M9 10h6m-6 3h6"/></symbol><symbol id="orbit-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M18.8 6.3c-3.5-2.2-9.6-.2-13.5 3.3s-4.3 7.1-1 8.5 8.2.3 12.3-2.8M18.5 3.1l1 3.8-4 .9"/></symbol><symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 .7 7M3.5 4.5V10h5.6"/></symbol><symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.4 7.7-1.8 6.1-5.1 3 2-6.1Z"/></symbol><symbol id="drag" viewBox="0 0 24 24"><path d="M2 8h13M5 5 2 8l3 3m7-6 3 3-3 3M8 17l-1-4q-.5-2 1.5-1.5l2.4 2.4V8q0-2.3 2-.9v5l3-.6 3 .8 1.8 1.7-.9 5.4-7.8.7Z"/></symbol>
+</defs></svg>
+<main class="sheet"><header class="mast"><div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect x=".5" y=".5" width="37" height="37" rx="9" fill="#2c554e"/><g fill="none" stroke-linecap="round" stroke-width="1.7"><path d="M11 19a8 8 0 0 1 16 0M19 6v3M9 10l2.2 2.1M29 10l-2.2 2.1" stroke="#f3d681"/><path d="M6 22q4-4 9 0t9 0 8 0M8 27q4-3 8 0t8 0 6-.5" stroke="#fbf6dc"/></g></svg><span>慢游画报</span><small lang="en">SLOW RIDE PRESS</small></div><div class="pub">立体特刊 <b>Nº 002</b></div></header>
+<div class="intro"><div><div class="kicker" lang="en">THE COAST ISSUE / MODEL STUDY</div><h1>奶龙的海岸骑行 <span class="tag">3D</span></h1></div><span class="folio-id">海风小径 <span aria-hidden="true">→</span> 灯塔湾</span></div>
+<div class="layout"><figure class="viewer"><div class="stage" id="stage"><div id="floor-shadow" class="shadow" aria-hidden="true"></div><canvas id="model" tabindex="0" role="img" aria-label="可交互的奶龙骑车三维模型" aria-describedby="help">奶龙骑在一辆珊瑚红的自行车上。</canvas>
+<span class="corner stamp top-left">微缩场景 · 02</span><span class="corner top-right"><span class="code">PLATE / 360°</span></span>
+<span class="corner bottom-left"><svg class="dial" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#f4f3dbaf" stroke="#879f88"/><path d="M15 3v3m12 9h-3M15 27v-3M3 15h3" stroke="#698873"/><g id="needle"><path d="m15 6 3 9-3 2-3-2Z" fill="#b57046"/><path d="m15 24-3-9 3 2 3-2Z" fill="#648a78"/></g></svg><span id="bearing" class="azimuth">方位 026°</span></span><span class="corner bottom-right drag-cue"><svg class="icon" aria-hidden="true"><use href="#drag"/></svg><span>拖动环绕<span class="long"> · 滚轮缩放</span></span></span>
+<noscript><p class="failure">请启用 JavaScript 以绘制和旋转三维模型。</p></noscript><p id="fault" class="failure" hidden>未能启动三维画布。请在支持 Canvas 的浏览器中打开本页。</p></div>
+<figcaption class="transport"><div class="playback"><button id="play" class="play" type="button" aria-controls="model"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="play-icon" fill="currentColor"/></svg><span id="play-text">暂停骑行</span></button><span id="cadence" class="live-readout">36 RPM</span></div><div class="speed" role="group" aria-label="骑行速度"><button type="button" data-rate="0.7" aria-pressed="false" aria-label="0.7 倍速">0.7×</button><button type="button" data-rate="1" aria-pressed="true" aria-label="正常速度">1×</button><button type="button" data-rate="1.5" aria-pressed="false" aria-label="1.5 倍速">1.5×</button></div></figcaption></figure>
+<aside class="panel" aria-label="镜头控制"><div class="panel-header"><span class="section-code">CAMERA DESK</span><div class="heading"><h2>观察台</h2><svg class="icon" aria-hidden="true"><use href="#compass"/></svg></div></div>
+<section><h3 id="views-label">观察视角</h3><div class="views" role="group" aria-labelledby="views-label"><button class="view-option" data-view="studio" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>斜前</button><button class="view-option" data-view="front" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#head-on"/></svg>正面</button><button class="view-option" data-view="side" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#broadside"/></svg>侧面</button><button class="view-option" data-view="back" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>背面</button></div></section>
+<section class="zoom-block"><div class="zoom-heading"><label for="zoom">镜头缩放</label><output id="zoom-out" for="zoom">100%</output></div><div class="zoom-control"><button type="button" class="zoom-step" id="farther" aria-label="拉远镜头">−</button><input id="zoom" type="range" min="72" max="178" step="1" value="100"><button type="button" class="zoom-step" id="closer" aria-label="拉近镜头">+</button></div></section>
+<section class="actions"><button id="orbit" class="side-action" type="button" aria-pressed="false"><span class="flex"><svg class="icon" aria-hidden="true"><use href="#orbit-icon"/></svg>自动环绕</span><span class="switch" aria-hidden="true"></span></button><button id="home" class="side-action" type="button"><span class="flex"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>复位镜头</span><span class="mono ecc" aria-hidden="true">R</span></button></section>
+<section class="notes"><div class="note-head"><span>FIELD NOTE</span><span id="note-view">斜前观察</span></div><p id="note-copy">腹斑贴着前腹的曲面，并不是一颗独立的白色球体。</p></section></aside></div>
+<footer class="end"><span><b class="code">FIG. 02</b>海岸试骑台 <span class="end-hint">/ 鼠标拖动或单指环绕，滚轮或双指缩放。</span></span><span id="engine" class="engine">3D MODEL</span></footer><p id="help" class="sr">单指或鼠标拖动旋转，双指或滚轮缩放。聚焦画布后，用方向键环绕，加减键缩放，R 键复位，空格键播放或暂停。</p><span id="message" class="sr" role="status" aria-live="polite"></span>
+</main>
+<script>
+(() => {
+'use strict';
+/** Construct reusable meshes, articulated transforms, and color-batched rigid parts. */
+function createKit() {
+  const I = () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+  const zero = [0,0,0], one = [1,1,1], TAU = 2*Math.PI, cache = new Map();
+  let recording = false;
+  const add = (a,b) => a.map((x,i)=>x+b[i]);
+  const sub = (a,b) => a.map((x,i)=>x-b[i]);
+  const mul = (a,k) => a.map(x=>x*k);
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit = a => mul(a,1/(Math.hypot(...a)||1));
+  const mix = (a,b,t) => a.map((x,i)=>x+(b[i]-x)*t);
+  const clamp = (v,a,b) => Math.max(a,Math.min(v,b));
+  const tint = c => typeof c==='string' ? [1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255) : c;
+  const point = (m,p) => [0,1,2].map(i=>m[i]*p[0]+m[i+4]*p[1]+m[i+8]*p[2]+m[i+12]);
+  const memo = (key,build) => { if (!cache.has(key)) cache.set(key,build()); return cache.get(key); };
+
+  /** Compose column-major transforms without allocating during world updates. */
+  function product(a,b,out=I()) {
+    for(let c=0;c<4;c++) for(let r=0;r<4;r++) out[4*c+r]=a[r]*b[4*c]+a[4+r]*b[4*c+1]+a[8+r]*b[4*c+2]+a[12+r]*b[4*c+3];
+    return out;
+  }
+
+  /** Attach a rigid coordinate system to its parent. */
+  function group(parent=null) {
+    const node={children:[],local:I(),world:I(),moving:false,dirty:true};
+    if(parent) parent.children.push(node);
+    return node;
+  }
+
+  /** Set basis columns directly; cylinders and face features need arbitrary axes. */
+  function axes(node,p,x,y,z) {
+    const m=node.local;
+    for(let i=0;i<3;i++){m[i]=x[i];m[4+i]=y[i];m[8+i]=z[i];m[12+i]=p[i];}
+    node.dirty=true; if(recording) node.moving=true;
+    return node;
+  }
+
+  /** Set T · Rz · Ry · Rx · S in a node's parent coordinates. */
+  function place(node,p=zero,r=zero,s=one) {
+    const [x,y,z]=r, cx=Math.cos(x),cy=Math.cos(y),cz=Math.cos(z),sx=Math.sin(x),sy=Math.sin(y),sz=Math.sin(z);
+    return axes(node,p,mul([cz*cy,sz*cy,-sy],s[0]),mul([cz*sy*sx-sz*cx,sz*sy*sx+cz*cx,cy*sx],s[1]),mul([cz*sy*cx+sz*sx,sz*sy*cx-cz*sx,cy*cx],s[2]));
+  }
+
+  /** Fill omitted normals with area-weighted neighboring face normals. */
+  function meshData(positions,indices,normals=null,colors=null) {
+    const p=Float32Array.from(positions),ix=Uint16Array.from(indices);
+    if(p.length/3>65535) throw new RangeError('A single mesh is too large.');
+    const n=normals ? Float32Array.from(normals) : new Float32Array(p.length);
+    if(!normals){
+      for(let i=0;i<ix.length;i+=3){
+        const [a,b,c]=[ix[i],ix[i+1],ix[i+2]].map(v=>v*3), u=sub(p.subarray(b,b+3),p.subarray(a,a+3)),v=sub(p.subarray(c,c+3),p.subarray(a,a+3)),f=cross(u,v);
+        for(const k of [a,b,c]) for(let j=0;j<3;j++) n[k+j]+=f[j];
+      }
+      for(let i=0;i<n.length;i+=3) n.set(unit(n.subarray(i,i+3)),i);
+    }
+    return {positions:p,indices:ix,normals:n,colors:colors ? Float32Array.from(colors) : null,version:0};
+  }
+
+  /** Sample an indexed rectangular parameter domain, including seam endpoints. */
+  function grid(rows,cols,sample) {
+    const p=[],n=[],c=[],ix=[];
+    for(let i=0;i<=rows;i++) for(let j=0;j<=cols;j++){
+      const v=sample(i/rows,j/cols);p.push(...v.p); if(v.n)n.push(...v.n);if(v.c)c.push(...v.c);
+      if(i<rows && j<cols){const a=i*(cols+1)+j,b=a+cols+1;ix.push(a,b,a+1,a+1,b,b+1);}
+    }
+    return meshData(p,ix,n.length?n:null,c.length?c:null);
+  }
+
+  /** Bind material and transform to one mesh. */
+  function shape(parent,mesh,color,p=zero,r=zero,s=one) {
+    const node=place(group(parent),p,r,s);node.mesh=mesh;node.color=tint(color);return node;
+  }
+
+  /** Use a shared smooth sphere with any three principal radii. */
+  function ellipsoid(parent,p,radii,color,r=zero) {
+    const mesh=memo('sphere',()=>grid(12,20,(a,b)=>{const h=(a-.5)*Math.PI,t=b*TAU,v=[Math.cos(h)*Math.cos(t),Math.sin(h),Math.cos(h)*Math.sin(t)];return {p:v,n:v};}));
+    return shape(parent,mesh,color,p,r,radii);
+  }
+
+  /** Build a hard-edged box with independent face normals. */
+  function box(parent,p,size,color,r=zero) {
+    const mesh=memo('box',()=>{
+      const ps=[],ns=[],ix=[];
+      for(let axis=0;axis<3;axis++) for(const sign of [-1,1]){
+        const a=ps.length/3,n=[0,0,0];n[axis]=sign;
+        for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const q=[0,0,0];q[axis]=sign*.5;q[(axis+1)%3]=u*.5;q[(axis+2)%3]=v*.5;ps.push(...q);ns.push(...n);}
+        ix.push(a,a+1,a+2,a,a+2,a+3);
+      }
+      return meshData(ps,ix,ns);
+    });return shape(parent,mesh,color,p,r,size);
+  }
+
+  /** Make a capped, optionally tapered cylinder along two arbitrary endpoints. */
+  function rod(parent,a,b,radius,color,radius2=radius,sides=12) {
+    const ratio=radius2/radius,key=`frustum:${sides}:${ratio.toFixed(5)}`;
+    const mesh=memo(key,()=>{
+      const body=grid(1,sides,(h,k)=>{const t=k*TAU,c=Math.cos(t),s=Math.sin(t),rad=1+(ratio-1)*h;return {p:[c*rad,h-.5,s*rad],n:unit([c,1-ratio,s])};});
+      const ps=[...body.positions],ns=[...body.normals],ix=[...body.indices];
+      for(const cap of [0,1]){const first=ps.length/3,rad=cap?ratio:1,n=[0,cap?1:-1,0];ps.push(0,cap-.5,0);ns.push(...n);for(let i=0;i<=sides;i++){const t=i/sides*TAU;ps.push(rad*Math.cos(t),cap-.5,rad*Math.sin(t));ns.push(...n);if(i)ix.push(first,first+i,first+i+1);}}
+      return meshData(ps,ix,ns);
+    });
+    const d=sub(b,a),y=unit(d),x=unit(cross(y,Math.abs(y[2])>.93?[1,0,0]:[0,0,1])),z=cross(x,y);
+    return axes(shape(parent,mesh,color),mix(a,b,.5),mul(x,radius),d,mul(z,radius));
+  }
+
+  /** Revolve a small circular section around the wheel's Z axle. */
+  function torus(parent,p,major,minor,color,r=zero,segments=48,sides=8) {
+    const mesh=memo(`torus:${major}:${minor}:${segments}:${sides}`,()=>grid(segments,sides,(a,b)=>{
+      const u=a*TAU,v=b*TAU,cu=Math.cos(u),su=Math.sin(u),cv=Math.cos(v),sv=Math.sin(v),radius=major+minor*cv;
+      return {p:[radius*cu,radius*su,minor*sv],n:[cv*cu,cv*su,sv]};
+    }));return shape(parent,mesh,color,p,r);
+  }
+
+  /** Parallel-transport the ring basis so a bending limb never twists at a pole. */
+  function sweep(points,radii,sides=12,target=null) {
+    const count=points.length,r=typeof radii==='number'?Array(count).fill(radii):radii;
+    if(!target){const ix=[];for(let i=0;i<count-1;i++)for(let j=0;j<sides;j++){const a=i*sides+j,b=i*sides+(j+1)%sides;ix.push(a,a+sides,b,b,a+sides,b+sides);}target={positions:new Float32Array(count*sides*3),normals:new Float32Array(count*sides*3),indices:Uint16Array.from(ix),colors:null,version:0};}
+    let basis=null;
+    for(let i=0;i<count;i++){
+      const i0=Math.max(0,i-1),i1=Math.min(count-1,i+1),delta=sub(points[i1],points[i0]),t=unit(delta);
+      basis=basis ? unit(sub(basis,mul(t,dot(t,basis)))) : unit(cross(t,Math.abs(t[2])<.85?[0,0,1]:[0,1,0]));
+      const v=cross(t,basis),slope=(r[i1]-r[i0])/(Math.hypot(...delta)||1);
+      for(let j=0;j<sides;j++){
+        const a=j/sides*TAU,q=add(mul(basis,Math.cos(a)),mul(v,Math.sin(a))),k=(i*sides+j)*3;
+        target.positions.set(add(points[i],mul(q,r[i])),k);target.normals.set(unit(sub(q,mul(t,slope))),k);
+      }
+    }
+    target.version++;return target;
+  }
+
+  /** Attach an open continuous tube along a polyline. */
+  function tube(parent,points,radii,color,sides=10) {return shape(parent,sweep(points,radii,sides),color);}
+
+  /** Transform static normals correctly even across unequal scales. */
+  function normalBasis(m) {
+    const a=m.slice(0,3),b=m.slice(4,7),c=m.slice(8,11);return [cross(b,c),cross(c,a),cross(a,b)];
+  }
+
+  /** Batch rigid geometry per moving joint, leaving deforming vertex streams separate. */
+  function seal(root,probe) {
+    recording=true;try{probe();}finally{recording=false;}
+    const objects=[],batches=new Map(),nodes=[];
+    const fresh=()=>({p:[],n:[],c:[],ix:[]});
+    /** Bake positions and inverse-transpose normals in the next moving ancestor’s space. */
+    function pack(node,anchor,rel){
+      const mesh=node.mesh;
+      if(mesh.dynamic){objects.push({mesh,color:node.color,matrix:node.world});return;}
+      const list=batches.get(anchor)||[];batches.set(anchor,list);
+      if(!list.length||list.at(-1).p.length+mesh.positions.length>58000*3)list.push(fresh());
+      const batch=list.at(-1),offset=batch.p.length/3,B=normalBasis(rel);
+      for(let k=0;k<mesh.positions.length;k+=3){
+        const q=mesh.positions.subarray(k,k+3),n=mesh.normals.subarray(k,k+3);
+        batch.p.push(...point(rel,q));batch.n.push(...unit([0,1,2].map(i=>B[0][i]*n[0]+B[1][i]*n[1]+B[2][i]*n[2])));
+        for(let j=0;j<3;j++)batch.c.push(node.color[j]*(mesh.colors?mesh.colors[k+j]:1));
+      }
+      for(const v of mesh.indices)batch.ix.push(offset+v);
+    }
+    /** Record parent-before-child order and split a rigid batch at each moving joint. */
+    function walk(node,parent,anchor,rel){
+      nodes.push([node,parent]);
+      if(node.moving){anchor=node;rel=I();}else rel=product(rel,node.local);
+      if(node.mesh)pack(node,anchor,rel);
+      for(const child of node.children)walk(child,node,anchor,rel);
+    }
+    walk(root,null,root,I());
+    for(const [anchor,list] of batches)for(const b of list)objects.push({mesh:meshData(b.p,b.ix,b.n,b.c),color:one,matrix:anchor.world});
+    return ()=>{
+      for(const [n,p] of nodes){n.changed=n.dirty||Boolean(p&&p.changed);if(n.changed){if(p)product(p.world,n.local,n.world);else n.world.set(n.local);n.dirty=false;}}
+      return objects;
+    };
+  }
+  return {group,place,axes,shape,ellipsoid,box,rod,torus,tube,meshData,grid,sweep,seal,tint,point,add,sub,mul,dot,cross,unit,mix,clamp};
+}
+
+/* Standalone classic script. Both backends accept the same indexed triangle meshes. */
+var createRenderer = (() => {
+  'use strict';
+
+  const LIGHT = unit([3, 6, 4]);
+  const PALETTE = { ambient: .70, sky: .11, key: .25, gloss: .045, rim: .027 };
+  const CLIP_STRIDE = 7;   // Homogeneous position, then three display-space color channels.
+  const SCREEN_STRIDE = 6; // Pixel position, reciprocal depth, then color divided by depth.
+  const WHITE = [1, 1, 1];
+
+  /** Return the scalar product of two three-dimensional vectors. */
+  function dot(a, b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  }
+
+  /** Return the right-handed perpendicular to two vectors. */
+  function cross(a, b) {
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  }
+
+  /** Normalize a direction, preserving a usable axis at singular camera poses. */
+  function unit(v, fallback = [0, 0, 1]) {
+    const magnitude = Math.hypot(v[0], v[1], v[2]);
+    return magnitude > 1e-9 ? v.map(component => component / magnitude) : fallback;
+  }
+
+  /** Build the perspective and view transform in OpenGL's column-major convention. */
+  function cameraFrame(camera, aspect) {
+    const { eye, target, up, fov, near, far } = camera;
+    const back = unit(eye.map((value, i) => value - target[i]));
+    const side = cross(up, back);
+    const right = unit(dot(side, side) < 1e-12 ? cross(Math.abs(back[1]) > .9 ? [0, 0, 1] : [0, 1, 0], back) : side);
+    const top = cross(back, right);
+    const horizontal = [...right, -dot(right, eye)], vertical = [...top, -dot(top, eye)], depth = [...back, -dot(back, eye)];
+    const f = 1 / Math.tan(fov / 2), zScale = (far + near) / (near - far);
+    const projection = new Float32Array(16);
+    for (let col = 0; col < 4; col++) {
+      const k = col * 4;
+      projection[k] = horizontal[col] * f / aspect;
+      projection[k + 1] = vertical[col] * f;
+      projection[k + 2] = depth[col] * zScale;
+      projection[k + 3] = -depth[col];
+    }
+    projection[14] += 2 * far * near / (near - far);
+    return { projection, back, halfway: unit(LIGHT.map((v, i) => v + back[i]), [0, 0, 0]) };
+  }
+
+  /** Compute inverse-transpose(model.xyz), including the sign for reflected meshes. */
+  function normalMatrix(out, m) {
+    const ax = m[0], ay = m[1], az = m[2], bx = m[4], by = m[5], bz = m[6], cx = m[8], cy = m[9], cz = m[10];
+    const x = by * cz - bz * cy, y = bz * cx - bx * cz, z = bx * cy - by * cx;
+    const determinant = ax * x + ay * y + az * z;
+    const inv = determinant ? 1 / determinant : 1;
+    out[0] = x * inv; out[1] = y * inv; out[2] = z * inv;
+    out[3] = (cy * az - cz * ay) * inv; out[4] = (cz * ax - cx * az) * inv; out[5] = (cx * ay - cy * ax) * inv;
+    out[6] = (ay * bz - az * by) * inv; out[7] = (az * bx - ax * bz) * inv; out[8] = (ax * by - ay * bx) * inv;
+    return out;
+  }
+
+  const VERTEX = `
+    precision highp float;
+    attribute vec3 aPosition, aNormal, aColor;
+    uniform mat4 uCamera, uModel;
+    uniform mat3 uNormal;
+    uniform vec3 uColor, uView, uHalf;
+    uniform bool uUnlit;
+    varying mediump vec3 vColor;
+    void main() {
+      gl_Position = uCamera * (uModel * vec4(aPosition, 1.0));
+      vColor = aColor * uColor;
+      if (!uUnlit) {
+        vec3 n = uNormal * aNormal;
+        n *= inversesqrt(max(dot(n, n), 1.0e-28));
+        float key = max(dot(n, vec3(${LIGHT.join(', ')})), 0.0);
+        float tone = ${PALETTE.ambient} + ${PALETTE.sky} * (0.5 + 0.5 * n.y) + ${PALETTE.key} * key;
+        float edge = max(1.0 - abs(dot(n, uView)), 0.0);
+        float shine = ${PALETTE.gloss} * pow(max(dot(n, uHalf), 0.0), 16.0) + ${PALETTE.rim} * edge * edge * edge;
+        vColor = vColor * vec3(tone + 0.012 * key, tone, tone + 0.022 * (1.0 - key)) + vec3(shine);
+      }
+    }`;
+  const FRAGMENT = `
+    precision mediump float;
+    varying mediump vec3 vColor;
+    void main() { gl_FragColor = vec4(vColor, 1.0); }`;
+
+  /** Compile a stage and retain the driver's diagnostic if compilation fails. */
+  function shader(gl, type, source) {
+    const stage = gl.createShader(type);
+    gl.shaderSource(stage, source);
+    gl.compileShader(stage);
+    if (gl.getShaderParameter(stage, gl.COMPILE_STATUS)) return stage;
+    const detail = gl.getShaderInfoLog(stage);
+    gl.deleteShader(stage);
+    throw new Error(`Could not compile the scene shader: ${detail}`);
+  }
+
+  /** Create context-local draw state; a context restoration rebuilds it in full. */
+  function hardwareState(gl) {
+    const program = gl.createProgram();
+    const stages = [shader(gl, gl.VERTEX_SHADER, VERTEX), shader(gl, gl.FRAGMENT_SHADER, FRAGMENT)];
+    for (const stage of stages) gl.attachShader(program, stage);
+    gl.linkProgram(program);
+    for (const stage of stages) gl.deleteShader(stage);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      const detail = gl.getProgramInfoLog(program);
+      gl.deleteProgram(program);
+      throw new Error(`Could not link the scene shader: ${detail}`);
+    }
+    gl.useProgram(program);
+    gl.clearColor(0, 0, 0, 0);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LESS);
+    gl.disable(gl.CULL_FACE);
+    gl.disable(gl.BLEND);
+    const uniforms = {}, attributes = {};
+    for (const name of ['Camera', 'Model', 'Normal', 'Color', 'View', 'Half', 'Unlit']) uniforms[name] = gl.getUniformLocation(program, `u${name}`);
+    for (const name of ['Position', 'Normal', 'Color']) attributes[name] = gl.getAttribLocation(program, `a${name}`);
+    return { uniforms, attributes, cache: new WeakMap() };
+  }
+
+  /** Upload each shared mesh once and refresh all its arrays when its version changes. */
+  function gpuMesh(gl, cache, mesh) {
+    let record = cache.get(mesh);
+    if (record && record.version === mesh.version) return record;
+    if (!record) {
+      record = { buffers: {} };
+      cache.set(mesh, record);
+    }
+    const usage = mesh.version === undefined ? gl.STATIC_DRAW : gl.DYNAMIC_DRAW;
+    for (const key of ['positions', 'normals', 'colors', 'indices']) {
+      if (!mesh[key]) continue;
+      const target = key === 'indices' ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER;
+      const buffer = record.buffers[key] || (record.buffers[key] = gl.createBuffer());
+      gl.bindBuffer(target, buffer);
+      gl.bufferData(target, mesh[key], usage);
+    }
+    record.colored = Boolean(mesh.colors);
+    record.count = mesh.indices.length;
+    record.version = mesh.version;
+    return record;
+  }
+
+  /** Bind a float triple array to its shader input. */
+  function bindAttribute(gl, location, buffer) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.vertexAttribPointer(location, 3, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(location);
+  }
+
+  /** Per-vertex color defaults to white, keeping unpainted geometry tintable. */
+  function bindMesh(gl, attr, record) {
+    const buffers = record.buffers;
+    bindAttribute(gl, attr.Position, buffers.positions);
+    bindAttribute(gl, attr.Normal, buffers.normals);
+    if (record.colored) bindAttribute(gl, attr.Color, buffers.colors);
+    else {
+      gl.disableVertexAttribArray(attr.Color);
+      gl.vertexAttrib3f(attr.Color, 1, 1, 1);
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffers.indices);
+  }
+
+  /** Draw indexed geometry with native multisampling and a transparent depth-tested surface. */
+  function hardwareRenderer(canvas, gl) {
+    let state = hardwareState(gl);
+    const normals = new Float32Array(9);
+    canvas.addEventListener('webglcontextlost', event => event.preventDefault());
+    canvas.addEventListener('webglcontextrestored', () => { state = hardwareState(gl); });
+    return { kind: 'webgl', render(objects, camera) {
+      const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+      if (!width || !height || gl.isContextLost()) return;
+      const view = cameraFrame(camera, width / height), u = state.uniforms;
+      gl.viewport(0, 0, width, height);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(u.Camera, false, view.projection);
+      gl.uniform3fv(u.View, view.back);
+      gl.uniform3fv(u.Half, view.halfway);
+      let bound = null;
+      for (const object of objects) {
+        if (object.visible === false) continue;
+        const mesh = gpuMesh(gl, state.cache, object.mesh);
+        if (mesh !== bound) { bindMesh(gl, state.attributes, mesh); bound = mesh; }
+        gl.uniformMatrix4fv(u.Model, false, object.matrix);
+        if (!object.unlit) gl.uniformMatrix3fv(u.Normal, false, normalMatrix(normals, object.matrix));
+        gl.uniform3fv(u.Color, object.color || WHITE);
+        gl.uniform1i(u.Unlit, object.unlit ? 1 : 0);
+        gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+    } };
+  }
+
+  /** Multiply camera × model once per instance for the software vertex stage. */
+  function product(out, left, right) {
+    for (let col = 0; col < 16; col += 4) {
+      const x = right[col], y = right[col + 1], z = right[col + 2], w = right[col + 3];
+      for (let row = 0; row < 4; row++) out[col + row] = left[row] * x + left[4 + row] * y + left[8 + row] * z + left[12 + row] * w;
+    }
+  }
+
+  /** Apply the vertex shader's soft diffuse, broad highlight and subtle rim. */
+  function lightVertex(out, k, normals, i, m, view) {
+    const x = normals[i], y = normals[i + 1], z = normals[i + 2];
+    let nx = m[0] * x + m[3] * y + m[6] * z, ny = m[1] * x + m[4] * y + m[7] * z, nz = m[2] * x + m[5] * y + m[8] * z;
+    const inv = 1 / Math.sqrt(Math.max(1e-28, nx * nx + ny * ny + nz * nz));
+    nx *= inv; ny *= inv; nz *= inv;
+    const key = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+    const tone = PALETTE.ambient + PALETTE.sky * (.5 + .5 * ny) + PALETTE.key * key;
+    const eye = view.back, half = view.halfway;
+    const edge = Math.max(0, 1 - Math.abs(nx * eye[0] + ny * eye[1] + nz * eye[2]));
+    const h = Math.max(0, nx * half[0] + ny * half[1] + nz * half[2]);
+    const h4 = h * h * h * h, h8 = h4 * h4;
+    const shine = PALETTE.gloss * h8 * h8 + PALETTE.rim * edge * edge * edge;
+    out[k] = out[k] * (tone + .012 * key) + shine;
+    out[k + 1] = out[k + 1] * tone + shine;
+    out[k + 2] = out[k + 2] * (tone + .022 * (1 - key)) + shine;
+  }
+
+  /** Convert one homogeneous vertex into screen coordinates and perspective interpolants. */
+  function projectVertex(input, k, output, j, surface) {
+    const q = 1 / input[k + 3];
+    output[j] = (.5 + .5 * input[k] * q) * surface.width;
+    output[j + 1] = (.5 - .5 * input[k + 1] * q) * surface.height;
+    output[j + 2] = q;
+    output[j + 3] = input[k + 4] * q * 255;
+    output[j + 4] = input[k + 5] * q * 255;
+    output[j + 5] = input[k + 6] * q * 255;
+  }
+
+  /** Grow per-instance scratch space up to the largest mesh encountered. */
+  function reserveVertices(work, count) {
+    if (work.mask && work.mask.length >= count) return;
+    work.mask = new Uint8Array(count);
+    work.clip = new Float32Array(count * CLIP_STRIDE);
+    work.screen = new Float32Array(count * SCREEN_STRIDE);
+  }
+
+  /** Transform shared vertices once and flag triangles that will need frustum clipping. */
+  function transformMesh(work, object, view, surface) {
+    const { positions, normals, colors } = object.mesh, count = positions.length / 3, tint = object.color || WHITE;
+    reserveVertices(work, count);
+    const { clip, screen, mask, mvp } = work;
+    product(mvp, view.projection, object.matrix);
+    if (!object.unlit) normalMatrix(work.normal, object.matrix);
+    let commonMask = 63;
+    for (let v = 0; v < count; v++) {
+      const i = v * 3, k = v * CLIP_STRIDE, x = positions[i], y = positions[i + 1], z = positions[i + 2];
+      const cx = clip[k] = mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12];
+      const cy = clip[k + 1] = mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13];
+      const cz = clip[k + 2] = mvp[2] * x + mvp[6] * y + mvp[10] * z + mvp[14];
+      const cw = clip[k + 3] = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
+      mask[v] = (cx < -cw) | ((cx > cw) << 1) | ((cy < -cw) << 2) | ((cy > cw) << 3) | ((cz < -cw) << 4) | ((cz > cw) << 5);
+      commonMask &= mask[v];
+      clip[k + 4] = tint[0] * (colors ? colors[i] : 1);
+      clip[k + 5] = tint[1] * (colors ? colors[i + 1] : 1);
+      clip[k + 6] = tint[2] * (colors ? colors[i + 2] : 1);
+      if (!object.unlit) lightVertex(clip, k + 4, normals, i, work.normal, view);
+      if (!mask[v]) projectVertex(clip, k, screen, v * SCREEN_STRIDE, surface);
+    }
+    return commonMask === 0;
+  }
+
+  /** Rasterize either winding at pixel centers using perspective-correct color and reciprocal-depth testing. */
+  function triangle(s, a, b, c, surface) {
+    const ax = s[a], ay = s[a + 1], bx = s[b], by = s[b + 1], cx = s[c], cy = s[c + 1];
+    const abx = bx - ax, aby = by - ay, acx = cx - ax, acy = cy - ay;
+    const area = abx * acy - aby * acx;
+    if (Math.abs(area) < 1e-8) return;
+    const { width, height, depth, rgba } = surface;
+    const left = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - .5)), right = Math.min(width - 1, Math.floor(Math.max(ax, bx, cx) - .5));
+    const top = Math.max(0, Math.ceil(Math.min(ay, by, cy) - .5)), bottom = Math.min(height - 1, Math.floor(Math.max(ay, by, cy) - .5));
+    if (left > right || top > bottom) return;
+    const ux = acy / area, uy = -acx / area, vx = -aby / area, vy = abx / area;
+    let rowU = (left + .5 - ax) * ux + (top + .5 - ay) * uy, rowV = (left + .5 - ax) * vx + (top + .5 - ay) * vy;
+    const q0 = s[a + 2], qu = s[b + 2] - q0, qv = s[c + 2] - q0;
+    const r0 = s[a + 3], ru = s[b + 3] - r0, rv = s[c + 3] - r0;
+    const g0 = s[a + 4], gu = s[b + 4] - g0, gv = s[c + 4] - g0;
+    const b0 = s[a + 5], bu = s[b + 5] - b0, bv = s[c + 5] - b0;
+    for (let y = top; y <= bottom; y++, rowU += uy, rowV += vy) {
+      let u = rowU, v = rowV, pixel = y * width + left;
+      for (let x = left; x <= right; x++, pixel++, u += ux, v += vx) {
+        if (u < -1e-7 || v < -1e-7 || u + v > 1.0000001) continue;
+        const q = q0 + qu * u + qv * v;
+        if (q <= depth[pixel]) continue;
+        depth[pixel] = q;
+        const w = 1 / q, i = pixel * 4;
+        rgba[i] = (r0 + ru * u + rv * v) * w;
+        rgba[i + 1] = (g0 + gu * u + gv * v) * w;
+        rgba[i + 2] = (b0 + bu * u + bv * v) * w;
+        rgba[i + 3] = 255;
+      }
+    }
+  }
+
+  /** Copy one homogeneous vertex without allocating temporary array views. */
+  function copyVertex(from, i, to, j) {
+    for (let k = 0; k < CLIP_STRIDE; k++) to[j + k] = from[i + k];
+  }
+
+  /** Clip a convex polygon against one homogeneous frustum plane, carrying its vertex colors. */
+  function clipPlane(input, count, output, plane) {
+    const component = plane >> 1, sign = plane & 1 ? -1 : 1;
+    let previous = (count - 1) * CLIP_STRIDE, written = 0;
+    let prevDist = input[previous + 3] + sign * input[previous + component];
+    for (let v = 0; v < count; v++) {
+      const current = v * CLIP_STRIDE, dist = input[current + 3] + sign * input[current + component];
+      if ((dist >= 0) !== (prevDist >= 0)) {
+        const t = prevDist / (prevDist - dist), dst = written++ * CLIP_STRIDE;
+        for (let k = 0; k < CLIP_STRIDE; k++) output[dst + k] = input[previous + k] + t * (input[current + k] - input[previous + k]);
+      }
+      if (dist >= 0) copyVertex(input, current, output, written++ * CLIP_STRIDE);
+      previous = current;
+      prevDist = dist;
+    }
+    return written;
+  }
+
+  /** Clip only straddling triangles, then triangulate the resulting convex polygon. */
+  function clippedTriangle(work, a, b, c, mask, surface) {
+    let input = work.polygonA, output = work.polygonB, count = 3;
+    copyVertex(work.clip, a * CLIP_STRIDE, input, 0);
+    copyVertex(work.clip, b * CLIP_STRIDE, input, CLIP_STRIDE);
+    copyVertex(work.clip, c * CLIP_STRIDE, input, 2 * CLIP_STRIDE);
+    for (let plane = 0; plane < 6; plane++) {
+      if (!(mask & (1 << plane))) continue;
+      count = clipPlane(input, count, output, plane);
+      if (count < 3) return;
+      const oldInput = input; input = output; output = oldInput;
+    }
+    const screen = work.polygonScreen;
+    for (let v = 0; v < count; v++) projectVertex(input, v * CLIP_STRIDE, screen, v * SCREEN_STRIDE, surface);
+    for (let v = 2; v < count; v++) triangle(screen, 0, (v - 1) * SCREEN_STRIDE, v * SCREEN_STRIDE, surface);
+  }
+
+  /** Reject trivially invisible triangles and send fully visible triangles directly to the z-buffer. */
+  function softwareMesh(work, object, view, surface) {
+    if (!transformMesh(work, object, view, surface)) return;
+    const { mask, screen } = work, indices = object.mesh.indices;
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = indices[i], b = indices[i + 1], c = indices[i + 2];
+      if (mask[a] & mask[b] & mask[c]) continue;
+      const planes = mask[a] | mask[b] | mask[c];
+      if (planes) clippedTriangle(work, a, b, c, planes, surface);
+      else triangle(screen, a * SCREEN_STRIDE, b * SCREEN_STRIDE, c * SCREEN_STRIDE, surface);
+    }
+  }
+
+  /** Reuse the color and depth surfaces, bounding fill cost independently of device pixel ratio. */
+  function fitSurface(surface, width, height) {
+    const scale = Math.min(1, 900 / Math.max(width, height), Math.sqrt(320000 / (width * height)));
+    const w = Math.max(1, Math.round(width * scale)), h = Math.max(1, Math.round(height * scale));
+    if (surface.width === w && surface.height === h) return;
+    surface.width = surface.layer.width = w;
+    surface.height = surface.layer.height = h;
+    surface.image = surface.context.createImageData(w, h);
+    surface.rgba = surface.image.data;
+    surface.depth = new Float32Array(w * h);
+  }
+
+  /** Present a CPU rasterized transparent frame through a regular Canvas 2D context. */
+  function softwareRenderer(canvas) {
+    const output = canvas.getContext('2d', { alpha: true });
+    if (!output) throw new Error('This canvas has no available rendering context.');
+    const layer = canvas.ownerDocument.createElement('canvas');
+    const surface = { layer, context: layer.getContext('2d', { alpha: true }) };
+    const work = { mvp: new Float32Array(16), normal: new Float32Array(9), polygonA: new Float32Array(12 * CLIP_STRIDE),
+      polygonB: new Float32Array(12 * CLIP_STRIDE), polygonScreen: new Float32Array(12 * SCREEN_STRIDE) };
+    return { kind: 'canvas', render(objects, camera) {
+      const width = canvas.width, height = canvas.height;
+      if (!width || !height) return;
+      fitSurface(surface, width, height);
+      surface.rgba.fill(0);
+      surface.depth.fill(0);
+      const view = cameraFrame(camera, width / height);
+      for (const object of objects) if (object.visible !== false) softwareMesh(work, object, view, surface);
+      if (surface.width === width && surface.height === height) { output.putImageData(surface.image, 0, 0); return; }
+      surface.context.putImageData(surface.image, 0, 0);
+      output.globalCompositeOperation = 'copy';
+      output.drawImage(layer, 0, 0, width, height);
+    } };
+  }
+
+  /** Select a native WebGL 1 surface or a software z-buffer when WebGL is unavailable. */
+  return function createRenderer(canvas) {
+    let gl;
+    try { gl = canvas.getContext('webgl', { alpha: true, antialias: true, depth: true, premultipliedAlpha: true }); }
+    catch { /* Some browsers throw when WebGL has been disabled. */ }
+    return gl ? hardwareRenderer(canvas, gl) : softwareRenderer(canvas);
+  };
+})();
+
+/** Build the step-through bicycle and return its absolute, radian-based crank control. */
+function buildBicycle(kit, root, J) {
+  const frame = kit.group(root);
+  const zero = [0, 0, 0];
+  const tau = 2 * Math.PI;
+  const sides = [-1, 1];
+  const paint = {
+    coral: '#dc745d', enamel: '#d68063', cream: '#fbe5af', tire: '#354f51',
+    sidewall: '#eddbb5', rim: '#aebdb4', steel: '#849791', bright: '#cad1bf',
+    iron: '#4c625e', spoke: '#8ea49f', farSpoke: '#718985', chain: '#485956',
+    saddle: '#aa6944', piping: '#d59b6e', grip: '#926347', brass: '#d0a660',
+    amber: '#f0ad4f', ruby: '#b04e44', glass: '#fff0bc', rubber: '#455952'
+  };
+  const chainZ = J.rear[2] + .158;
+  const chainFront = .151, chainRear = chainFront / J.gear;
+  const seatClamp = [J.seat[0] + .012, J.seat[1] - .127, J.seat[2]];
+  const headLow = [.715, 1.035, 0], headHigh = [.555, 1.355, 0];
+
+  /** Interpolate a point on a straight part. */
+  function mix(a, b, t) {
+    return a.map((v, i) => v + (b[i] - v) * t);
+  }
+
+  /** Sample a cubic bend including both fittings. */
+  function bend(a, b, c, d, divisions = 10) {
+    return Array.from({length: divisions + 1}, (_, i) => {
+      const t = i / divisions, u = 1 - t;
+      return a.map((v, axis) => u*u*u*v + 3*u*u*t*b[axis] + 3*u*t*t*c[axis] + t*t*t*d[axis]);
+    });
+  }
+
+  /** Convert an angle in the wheel plane to a point at the specified axle depth. */
+  function polar(r, angle, z = 0) {
+    return [r * Math.cos(angle), r * Math.sin(angle), z];
+  }
+
+  /** Sample a circular arc for fenders and chain wraps. */
+  function arc(r, a, b, count) {
+    return Array.from({length: count + 1}, (_, i) => polar(r, a + (b - a) * i / count));
+  }
+
+  /** Add a short collar concentric with its host tube. */
+  function collar(parent, a, b, from, to, radius, color) {
+    kit.rod(parent, mix(a, b, from), mix(a, b, to), radius, color, radius, 14);
+  }
+
+  /** Lace each flange independently, alternating leading and trailing spokes. */
+  function buildWheel(wheel, reflectorAngle) {
+    const radius = J.wheelRadius, rollingRing = radius - .043, spokeRadius = radius - .082;
+    kit.torus(wheel, zero, rollingRing, .043, paint.tire, zero, 52, 8);
+    kit.torus(wheel, zero, spokeRadius, .0125, paint.rim, zero, 52, 8);
+    kit.rod(wheel, [0,0,-.087], [0,0,.087], .030, paint.steel, .030, 16);
+    for (const side of sides) {
+      kit.torus(wheel, [0,0,side*.036], rollingRing - .006, .014, paint.sidewall, zero, 52, 6);
+      kit.rod(wheel, [0,0,side*.061], [0,0,side*.074], .051, paint.bright, .051, 16);
+    }
+    const count = 20;
+    for (let i = 0; i < count; i++) {
+      const angle = tau * i / count;
+      const side = sides[i % 2], lead = sides[Math.floor(i / 2) % 2];
+      const flange = polar(.044, angle + lead * 1.12, side * .069);
+      kit.rod(wheel, flange, polar(spokeRadius, angle, side * .006), .0046,
+        side > 0 ? paint.spoke : paint.farSpoke, .0046, 6);
+    }
+    const clip = kit.group(wheel);
+    kit.place(clip, polar(radius*.67, reflectorAngle), [0,0,reflectorAngle - Math.PI/2]);
+    kit.box(clip, zero, [.105,.027,.027], paint.grip);
+    for (const side of sides) {
+      kit.box(clip, [0,0,side*.015], [.093,.020,.007], paint.amber);
+    }
+    const valveAngle = reflectorAngle + 2.55;
+    kit.rod(wheel, polar(spokeRadius-.032,valveAngle), polar(spokeRadius,valveAngle), .0065, paint.iron, .0065, 8);
+    kit.rod(wheel, polar(spokeRadius-.039,valveAngle), polar(spokeRadius-.029,valveAngle), .008, paint.brass, .008, 8);
+  }
+
+  /** Flatten the guard section across the tire and lay a stripe on its crown. */
+  function buildFender(center, start, end, stayAngle) {
+    const guard = kit.group(frame), r = J.wheelRadius + .032;
+    kit.place(guard, center, zero, [1,1,3.45]);
+    kit.tube(guard, arc(r, start, end, 28), .014, paint.enamel, 8);
+    kit.tube(guard, arc(r+.013, start+.025, end-.025, 28), .0031, paint.cream, 6);
+    const [x, y] = polar(r-.006, stayAngle);
+    for (const side of sides) {
+      kit.rod(frame, [center[0],center[1],side*.094], [center[0]+x,center[1]+y,side*.036], .006, paint.steel, .006, 6);
+    }
+  }
+
+  /** Paint the open, curved frame and connect its stays clear of the wheels. */
+  function buildFrame() {
+    const seatLug = mix(J.hub, seatClamp, .86), stayLug = mix(J.hub, seatClamp, .79);
+    kit.rod(frame, J.hub, seatLug, .037, paint.coral, .034, 16);
+    kit.rod(frame, seatLug, seatClamp, .024, paint.bright, .024, 12);
+    collar(frame, J.hub, seatLug, .94, .968, .0355, paint.cream);
+    collar(frame, J.hub, seatLug, .98, 1.02, .039, paint.iron);
+    kit.rod(frame, headLow, headHigh, .05, paint.coral, .052, 16);
+    for (const [a,b,r,c] of [[-.04,.04,.055,paint.steel],[.10,.14,.052,paint.cream],
+      [.83,.87,.053,paint.cream],[.97,1.045,.057,paint.bright]]) {
+      collar(frame, headLow, headHigh, a, b, r, c);
+    }
+    const upper = bend(mix(J.hub,seatClamp,.64), [-.09,.823,0], [.015,.783,0], [.145,.807,0])
+      .concat(bend([.145,.807,0],[.32,.839,0],[.473,1.022,0],mix(headLow,headHigh,.52)).slice(1));
+    const lower = bend(J.hub,[.185,.543,0],[.405,.648,0],[.523,.800,0])
+      .concat(bend([.523,.800,0],[.600,.899,0],[.662,.989,0],headLow).slice(1));
+    kit.tube(frame, lower, .044, paint.coral, 14);
+    kit.tube(frame, upper, .030, paint.coral, 12);
+    for (const side of sides) {
+      const stripe = lower.slice(2,-2).map(([x,y]) => [x,y+.005,side*.042]);
+      kit.tube(frame, stripe, .0045, paint.cream, 6);
+      const drop = [J.rear[0],J.rear[1],side*.108];
+      const chainstay = bend(drop, [J.rear[0]+.29,J.rear[1]-.012,side*.133],
+        [J.hub[0]-.20,J.hub[1]-.022,side*.133], [J.hub[0],J.hub[1],side*.053]);
+      kit.tube(frame, chainstay, .019, paint.coral, 10);
+      const seatstay = bend(drop, [J.rear[0]+.17,J.rear[1]+.19,side*.106],
+        [stayLug[0]-.15,stayLug[1]-.14,side*.080], [stayLug[0],stayLug[1],side*.026]);
+      kit.tube(frame, seatstay, .018, paint.coral, 10);
+      const fork = bend([headLow[0],headLow[1]+.004,side*.035], [.781,.941,side*.096],
+        [.859,.585,side*.100], [J.front[0],J.front[1],side*.096], 14);
+      kit.tube(frame, fork, fork.map((_,i) => .031 - .014*i/(fork.length-1)), paint.coral, 12);
+      for (const [hub,z] of [[J.front,.096],[J.rear,.108]]) {
+        kit.rod(frame, [hub[0],hub[1],side*(z-.013)], [hub[0],hub[1],side*(z+.018)], .028, paint.bright, .028, 8);
+      }
+    }
+    const badge = mix(headLow, headHigh, .55);
+    kit.ellipsoid(frame, [badge[0]+.046,badge[1]+.017,0], [.011,.037,.022], paint.brass, [0,0,.43]);
+  }
+
+  /** Taper the leather pan toward its nose, keeping its apex on the rider's seat joint. */
+  function buildSaddle() {
+    const [x,y,z] = J.seat, pan = kit.group(frame);
+    const sections = [[-.186,.002],[-.178,.064],[-.148,.112],[-.083,.134],[0,.140],
+      [.046,.128],[.089,.094],[.125,.058],[.175,.044],[.201,.028],[.209,.002]];
+    kit.place(pan, [x,y-.0462,z], zero, [1,.33,1]);
+    kit.tube(pan, sections.map(([u]) => [u,0,0]), sections.map(([,w]) => w), paint.saddle, 16);
+    for (const side of sides) {
+      kit.tube(frame, sections.map(([u,w]) => [x+u,y-.047,z+side*w]), .0038, paint.piping, 6);
+      const rails = bend([x-.117,y-.071,z+side*.065], [x-.105,y-.185,z+side*.049],
+        [x+.10,y-.143,z+side*.046], [x+.136,y-.064,z+side*.025]);
+      kit.tube(frame, rails, .009, paint.steel, 8);
+    }
+    kit.rod(frame, [seatClamp[0],seatClamp[1],z-.060], [seatClamp[0],seatClamp[1],z+.060], .019, paint.iron, .019, 12);
+  }
+
+  /** Fit swept bars with leather grips centered exactly on the two hand targets. */
+  function buildCockpit() {
+    const [x,y,width] = J.grip, center = [x+.048,y-.066,0];
+    const extension = mix(headLow,headHigh,1.27);
+    kit.tube(frame, bend(headHigh, extension, [extension[0]+.020,y-.073,0], center), .022, paint.bright, 12);
+    kit.rod(frame,[center[0],center[1],-.025],[center[0],center[1],.025],.030,paint.iron,.030,14);
+    for (const side of sides) {
+      const inner = [x+.057,y-.002,side*(width-.032)], outer = [x-.057,y+.002,side*(width+.032)];
+      const curve = bend(center, [x+.118,y-.067,side*.116], [x+.18,y-.009,side*.195], inner, 12);
+      kit.tube(frame, curve, .015, paint.bright, 12);
+      kit.rod(frame, inner, outer, .0265, paint.grip, .028, 14);
+      collar(frame,inner,outer,-.05,.035,.028,paint.brass);
+      collar(frame,inner,outer,.944,1.025,.029,paint.brass);
+      const lever = bend(inner, [x+.105,y-.056,side*(width-.043)],
+        [x+.014,y-.057,side*(width+.011)], [x-.024,y-.048,side*(width+.034)], 8);
+      kit.tube(frame, lever, .0068, paint.iron, 8);
+    }
+    const cable = bend([x+.068,y-.03,width-.034], [x+.35,y-.072,.23],
+      [x+.27,1.156,.16], [.795,1.014,.087], 16);
+    kit.tube(frame, cable, .0055, paint.iron, 6);
+    const bx = x+.115, by = y-.018, bz = -.162;
+    kit.rod(frame,[bx,by-.032,bz],[bx,by,bz],.012,paint.iron,.012,10);
+    kit.ellipsoid(frame,[bx,by+.008,bz],[.039,.029,.039],paint.brass);
+    kit.rod(frame,[bx,by-.002,bz],[bx,by+.003,bz],.040,paint.bright,.040,16);
+    kit.rod(frame,[bx-.019,by,bz],[bx-.049,by+.013,bz-.006],.006,paint.iron,.007,8);
+  }
+
+  /** Mount the headlamp and rear reflector just above the guards. */
+  function buildLights() {
+    const lamp = [.817,1.146,0];
+    kit.rod(frame, [.686,1.064,0], [lamp[0],lamp[1]-.026,0], .010, paint.steel, .010, 8);
+    kit.ellipsoid(frame, lamp, [.081,.050,.050], paint.iron);
+    kit.rod(frame, [lamp[0]+.048,lamp[1],0], [lamp[0]+.069,lamp[1],0], .048, paint.bright, .046, 20);
+    kit.rod(frame, [lamp[0]+.069,lamp[1],0], [lamp[0]+.076,lamp[1],0], .041, paint.glass, .037, 20);
+    const angle = 2.94, [x,y] = J.rear;
+    const socket = d => [x+d*Math.cos(angle),y+d*Math.sin(angle),0];
+    kit.rod(frame, socket(J.wheelRadius+.032), socket(J.wheelRadius+.058), .030, paint.iron, .027, 14);
+    kit.rod(frame, socket(J.wheelRadius+.058), socket(J.wheelRadius+.069), .0245, paint.ruby, .022, 14);
+  }
+
+  /** Build an open sprocket with individually readable teeth and a rotating spider. */
+  function buildSprocket(parent, r, z, teeth, arms) {
+    const edge = r*.079;
+    kit.torus(parent, [0,0,z], r-edge*1.5, edge, paint.steel, zero, 48, 6);
+    kit.rod(parent, [0,0,z-.012], [0,0,z+.010], r*.31, paint.iron, r*.31, 16);
+    for (let i = 0; i < teeth; i++) {
+      const a = tau*i/teeth;
+      kit.box(parent, polar(r-edge*.36,a,z), [edge*1.4,edge*1.65,.014], paint.steel, [0,0,a]);
+    }
+    for (let i = 0; i < arms; i++) {
+      const a = tau*i/arms;
+      kit.tube(parent, [polar(r*.21,a+.46,z),polar(r*.55,a+.25,z),polar(r*.88,a,z)],
+        [r*.113,r*.094,r*.064], paint.bright, 8);
+    }
+  }
+
+  /** Use the common external tangents so the chain seats on both pitch circles. */
+  function buildChain() {
+    const front = J.hub, rear = J.rear, rf = chainFront, rr = chainRear;
+    const dx = front[0]-rear[0], dy = front[1]-rear[1], distance = Math.hypot(dx,dy);
+    const aim = Math.atan2(dy,dx), angle = Math.acos((rr-rf)/distance);
+    const top = aim+angle, bottom = aim-angle;
+    const on = (origin,r,a) => [origin[0]+r*Math.cos(a),origin[1]+r*Math.sin(a),chainZ];
+    const onArc = (origin,r,a,b,count) => arc(r,a,b,count).map(([x,y]) => [origin[0]+x,origin[1]+y,chainZ]);
+    const backTop = on(rear,rr,top), frontBottom = on(front,rf,bottom);
+    const points = [backTop,...onArc(front,rf,top,bottom,22),...onArc(rear,rr,bottom,top-tau,14)];
+    kit.tube(frame, points, .009, paint.chain, 8);
+    kit.tube(frame, points.map(([x,y,z]) => [x,y,z+.006]), .0038, paint.rim, 6);
+    const clip = kit.group(frame);
+    kit.box(clip, [0,0,.010], [.035,.012,.006], paint.brass);
+    for (const x of [-.011,.011]) {
+      kit.rod(clip, [x,0,.012], [x,0,.015], .0037, paint.iron, .0037, 6);
+    }
+    const straight = Math.sqrt(distance*distance-(rf-rr)**2), frontWrap = 2*angle*rf;
+    const perimeter = 2*straight + frontWrap + (tau-2*angle)*rr;
+    const along = (origin,a,d) => [origin[0]+Math.cos(a)*d,origin[1]+Math.sin(a)*d,chainZ];
+    /** Carry the brass joining link with the driven chain, including reverse scrubbing. */
+    return function rollChain(phase) {
+      let d = ((phase*rf + .23) % perimeter + perimeter) % perimeter;
+      let pin, heading;
+      if (d < straight) {
+        heading = top - Math.PI/2;
+        pin = along(backTop,heading,d);
+      } else if ((d -= straight) < frontWrap) {
+        const a = top-d/rf;
+        pin = on(front,rf,a); heading = a-Math.PI/2;
+      } else if ((d -= frontWrap) < straight) {
+        heading = bottom-Math.PI/2;
+        pin = along(frontBottom,heading,d);
+      } else {
+        const a = bottom-(d-straight)/rr;
+        pin = on(rear,rr,a); heading = a-Math.PI/2;
+      }
+      kit.place(clip,pin,[0,0,heading]);
+    };
+  }
+
+  /** Set the deck at local Y=0 so the sole contacts the center of a level platform. */
+  function buildPedal(side) {
+    const pedal = kit.group(root);
+    kit.box(pedal, [0,-.015,0], [.160,.022,.150], paint.steel);
+    kit.box(pedal, [0,-.005,0], [.147,.010,.140], paint.rubber);
+    for (const end of sides) kit.box(pedal,[end*.081,-.016,0],[.005,.011,.100],paint.amber);
+    kit.rod(pedal, [0,-.012,-side*.111], [0,-.012,-side*.062], .011, paint.bright, .011, 10);
+    return pedal;
+  }
+
+  buildFrame();
+  buildSaddle();
+  buildCockpit();
+  buildLights();
+  buildFender(J.rear,.45,3.37,2.44);
+  buildFender(J.front,.58,3.28,.89);
+  const wheels = [J.rear,J.front].map((hub,i) => {
+    const wheel = kit.group(root);
+    buildWheel(wheel, [2.39,-.94][i]);
+    return {wheel,hub};
+  });
+  kit.rod(wheels[0].wheel, [0,0,.072], [0,0,chainZ-J.rear[2]+.012], .025, paint.iron, .025, 12);
+  buildSprocket(wheels[0].wheel, chainRear,chainZ-J.rear[2],10,4);
+  const crank = kit.group(root);
+  buildSprocket(crank,chainFront,chainZ-J.hub[2],18,5);
+  kit.rod(frame,[J.hub[0],J.hub[1],-.090],[J.hub[0],J.hub[1],.090],.054,paint.coral,.054,16);
+  kit.rod(crank,[0,0,-.169],[0,0,.169],.026,paint.iron,.026,12);
+  const pedals = sides.map(side => {
+    const length = J.throw * side, wrist = (J.pedalZ-.106)*side;
+    kit.tube(crank, [[0,0,side*.169],[length*.19,0,side*.174],[length*.73,0,wrist],[length,0,wrist]],
+      [.026,.025,.018,.020], paint.bright, 10);
+    kit.rod(crank, [0,0,side*.163],[0,0,side*.183], .029,paint.iron,.023,12);
+    kit.rod(crank, [length,0,wrist-side*.008],[length,0,wrist+side*.011], .020,paint.steel,.020,12);
+    return {side,pedal:buildPedal(side)};
+  });
+  const rollChain = buildChain();
+
+  /** Derive every moving part from the same absolute phase, without accumulated drift. */
+  function pose(phase) {
+    for (const {wheel,hub} of wheels) kit.place(wheel,hub,[0,0,-phase*J.gear]);
+    kit.place(crank,J.hub,[0,0,-phase]);
+    const dx = J.throw*Math.cos(phase), dy = -J.throw*Math.sin(phase);
+    for (const {side,pedal} of pedals) {
+      kit.place(pedal,[J.hub[0]+side*dx,J.hub[1]+side*dy,side*J.pedalZ],zero);
+    }
+    rollChain(phase);
+  }
+  pose(0);
+  return pose;
+}
+
+/** Sculpt a single head-to-hip volume from front widths and side depths, then rig it. */
+function buildRider(k,root,J) {
+  const TAU=2*Math.PI,white='#ffffff',H=1.743;
+  const torso=k.group(root),skin=k.tint('#ffda45'),gold=k.tint('#efba3b'),lemon=k.tint('#ffe65e');
+  // [height over saddle, forward displacement, sagittal radius, frontal radius].
+  const rings=[[0,.00,0,0],[.024,.025,.205,.234],[.08,.056,.368,.387],[.17,.085,.473,.488],[.32,.116,.548,.550],[.50,.142,.572,.573],[.68,.159,.522,.542],[.85,.173,.437,.464],[1.02,.218,.345,.374],[1.16,.278,.296,.313],[1.29,.315,.280,.284],[1.37,.349,.287,.279],[1.48,.365,.282,.280],[1.58,.363,.263,.263],[1.655,.355,.214,.220],[1.708,.349,.151,.161],[1.735,.343,.075,.082],[H,.342,0,0]];
+
+  /** Hermite interpolation avoids a stack of visible straight-sided elliptical bands. */
+  function profile(h) {
+    h=k.clamp(h,0,H);let i=0;while(i<rings.length-2 && h>rings[i+1][0])i++;
+    const a=rings[i],b=rings[i+1],before=rings[Math.max(0,i-1)],after=rings[Math.min(rings.length-1,i+2)];
+    const span=b[0]-a[0],t=(h-a[0])/span,t2=t*t,t3=t2*t;
+    return [1,2,3].map(j=>(2*t3-3*t2+1)*a[j]+(t3-2*t2+t)*span*(b[j]-before[j])/(b[0]-before[0])+(-2*t3+3*t2)*b[j]+(t3-t2)*span*(after[j]-a[j])/(after[0]-a[0]));
+  }
+
+  /** The subtle forward lip comes from the profile, not an attached dinosaur snout. */
+  function skinPoint(h,t) {
+    const [cx,rx,rz]=profile(h),c=Math.cos(t),snout=.046*Math.exp(-(((h-1.355)/.069)**2))*Math.max(0,c)**6;
+    return [cx+.92*rx*c+snout,h,.95*rz*Math.sin(t)];
+  }
+
+  /** Lift painted-on details along the local surface normal, preserving the silhouette. */
+  function surface(h,t,lift=0) {
+    const dh=k.sub(skinPoint(Math.min(H,h+.0015),t),skinPoint(Math.max(0,h-.0015),t));
+    const dt=k.sub(skinPoint(h,t+.002),skinPoint(h,t-.002)),n=h<=0?[0,-1,0]:h>=H?[0,1,0]:k.unit(k.cross(dh,dt));
+    return {p:k.add(skinPoint(h,t),k.mul(n,lift)),n};
+  }
+
+  const body=k.grid(55,56,(v,u)=>{const h=v*H,s=surface(h,u*TAU);s.c=v<.48?k.mix(gold,skin,v/.48):k.mix(skin,lemon,(v-.48)/.52);return s;});
+  k.shape(torso,body,white);
+  const cream=k.tint('#ffefd3'),shadedCream=k.tint('#efd9b2');
+  const belly=k.grid(14,70,(radius,u)=>{
+    const t=u*TAU,c=Math.cos(t),s=Math.sin(t),y=.674+radius*(s>=0?.381*s:-.366*Math.pow(-s,.68)),az=radius*1.47*c;
+    const v=surface(y,az,.0039);v.c=k.mix(shadedCream,cream,k.clamp((y-.3)/.64,0,1));return v;
+  });k.shape(torso,belly,white);
+  const lids=[];
+  for(const sign of [-1,1]){
+    const s=surface(1.495,sign*.681,.004),z=k.unit(k.cross(s.n,[0,1,0])),y=k.unit(k.cross(z,s.n));
+    const socket=k.axes(k.group(torso),s.p,s.n,y,z),lid=k.group(socket);lids.push(lid);
+    k.ellipsoid(lid,[0,0,0],[.030,.080,.066],'#6ba15a');
+    k.ellipsoid(lid,[.014,.004,0],[.027,.073,.058],'#85bb68');
+    k.ellipsoid(lid,[.037,.001,-sign*.006],[.019,.046,.033],'#232e27');
+    k.ellipsoid(lid,[.053,.022,-sign*.015],[.006,.009,.0075],'#fff8da');
+  }
+  const lip=[],lipRadius=[];for(let i=0;i<=18;i++){const t=i/9-1;lip.push(surface(1.341+.027*t*t,t*.53,.006).p);lipRadius.push(.0035+.006*(1-t*t));}
+  k.tube(torso,lip,lipRadius,'#805a32',8);
+
+  /** Form a long flattened foot whose bottom rests exactly on the pedal surface. */
+  function footMesh() {
+    const rail=[[-.153,0,0],[-.140,.041,.041],[-.120,.059,.059],[-.089,.058,.067],[-.05,.047,.071],[.01,.034,.076],[.082,.028,.073],[.141,.022,.054],[.172,.015,.027],[.18,0,0]];
+    return k.grid(rail.length-1,24,(v,u)=>{
+      const i=Math.round(v*(rail.length-1)),[x,ry,rz]=rail[i],t=u*TAU,c=Math.cos(t),s=Math.sin(t);
+      const [dx,dy,dz]=k.sub(rail[Math.min(rail.length-1,i+1)],rail[Math.max(0,i-1)]);
+      return {p:[x,ry*(1+c),rz*s],n:i===0?[-1,0,0]:i===rail.length-1?[1,0,0]:k.unit(k.cross([0,-ry*s,rz*c],[dx,dy*(1+c),dz*s])),c:k.mix(k.tint('#d4b56b'),k.tint('#80765e'),k.clamp(v*1.16-.06,0,1))};
+    });
+  }
+  const foot=footMesh();
+
+  /** Use fixed ring topology, recoloring only the rest mesh; update its shape in place. */
+  function limb(radii,colors) {
+    const sides=16,mesh=k.sweep(radii.map((_,i)=>[0,-i*.1,0]),radii,sides);
+    mesh.dynamic=true;mesh.colors=Float32Array.from(colors.flatMap(hex=>Array.from({length:sides},()=>k.tint(hex)).flat()));
+    k.shape(root,mesh,white);
+    return (points)=>k.sweep(points,radii,sides,mesh);
+  }
+
+  /** Round the junction at a knee or elbow without a seam between two segments. */
+  function bendPath(a,b,c) {
+    return [a,k.mix(a,b,.26),k.mix(a,b,.57),k.mix(a,b,.85),k.mix(k.mix(a,b,.94),k.mix(b,c,.06),.5),k.mix(b,c,.19),k.mix(b,c,.43),k.mix(b,c,.67),k.mix(b,c,.86),c];
+  }
+
+  /** Pick the forward, slightly outward knee solution of the two fixed-length bones. */
+  function kneeAt(hip,ankle,side) {
+    const delta=k.sub(ankle,hip),d=Math.hypot(...delta),v=k.unit(delta),bias=[1,0,side*.18],forward=k.unit(k.sub(bias,k.mul(v,k.dot(bias,v))));
+    const thigh=.646,shin=.605,along=k.clamp((thigh*thigh-shin*shin+d*d)/(2*d),-thigh,thigh);
+    return k.add(k.add(hip,k.mul(v,along)),k.mul(forward,Math.sqrt(Math.max(0,thigh*thigh-along*along))));
+  }
+
+  const rigs=[-1,1].map(side=>{
+    const shoe=k.group(root);k.shape(shoe,foot,white);
+    const leg=limb([.115,.148,.146,.119,.111,.103,.091,.074,.056,.047],['#eabd40','#f6c742','#fbd24a','#fbd64e','#f8d04a','#efc448','#e8be4a','#d9b252','#c9a65a','#c1a35c']);
+    const arm=limb([.105,.126,.119,.104,.095,.087,.078,.072,.059,.040],['#ffdb4d','#ffda4b','#fbd343','#f7cd42','#f4c53e','#edbb3b','#e7b440','#cb9d42','#a78a49','#837551']);
+    const hand=[J.grip[0]-.007,J.grip[1]+.035,side*J.grip[2]];
+    k.ellipsoid(root,hand,[.072,.050,.069],'#897b59',[0,0,-.15]);
+    for(const dz of [-.042,.003,.045]){
+      const z=hand[2]+dz, x=hand[0]+.012-Math.abs(dz)*.18;
+      k.tube(root,[[x,hand[1]+.008,z],[x+.044,hand[1]+.004,z],[x+.063,hand[1]-.019,z],[x+.060,hand[1]-.047,z],[x+.049,hand[1]-.060,z]],[.024,.025,.021,.014,.005],'#807451',8);
+    }
+    return {side,shoe,leg,arm};
+  });
+
+  /** Anchor the soles to opposite cranks and wrists to both fixed handlebar grips. */
+  return function pose(phase,clock) {
+    const lateral=.009*Math.sin(phase),lift=-.003+.004*Math.cos(phase*2),roll=.011*Math.sin(phase),lean=-.012-.012*Math.sin(phase*2-.35);
+    k.place(torso,[J.seat[0],J.seat[1]+lift,lateral],[roll,0,lean]);
+    const blink=(clock+1.38)%6.6,open=blink<.23?1-.91*Math.sin(blink*Math.PI/.23)**2:1;
+    for(const lid of lids)k.place(lid,[0,0,0],[0,0,0],[1,open,1]);
+    for(const r of rigs){
+      const a=phase+(r.side<0?Math.PI:0),pedal=[J.hub[0]+J.throw*Math.cos(a),J.hub[1]-J.throw*Math.sin(a),r.side*J.pedalZ];
+      const hip=k.point(torso.local,[.03,.165,r.side*.322]),ankle=k.add(pedal,[-.092,.086,0]);
+      k.place(r.shoe,pedal);r.leg(bendPath(hip,kneeAt(hip,ankle,r.side),ankle));
+      const shoulder=k.point(torso.local,[.165,.94,r.side*.300]),elbow=[-.006+.016*Math.sin(phase*2),1.81+.01*Math.cos(phase*2),r.side*.468],wrist=[J.grip[0]-.031,J.grip[1]+.048,r.side*J.grip[2]];
+      r.arm(bendPath(shoulder,elbow,wrist));
+    }
+  };
+}
+
+/** Build a low, open coastal maquette so the rider remains legible from every azimuth. */
+function buildCoast(k,root,J) {
+  const TAU=2*Math.PI,rx=2.43,rz=1.60,zc=-.05,white='#ffffff';
+  const smooth=(a,b,x)=>{const t=k.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  const line=x=>-.817+.097*Math.sin(2.3*x)+.044*Math.cos(4*x+.4);
+  const height=(x,z)=>-.074*(1-smooth(-.085,.084,z-line(x))) + .027*smooth(.55,.94,z)*(.65+.35*Math.sin(2*x+.3));
+  const C=Object.fromEntries(Object.entries({deep:'#65b0a9',shallow:'#99ccba',foam:'#d4e0c3',beach:'#dad0a1',grass:'#adbd86',road:'#e8d09f',near:'#b3bd84',shade:'#697863'}).map(([a,b])=>[a,k.tint(b)]));
+
+  /** Bake sand, shallow water and soft occlusion into the continuous ground surface. */
+  function landColor(x,z) {
+    const shore=z-line(x),v=.5+.5*Math.sin(4.1*x+2*z)*Math.cos(4.6*z-1.7*x);
+    let c=k.mix(C.deep,C.shallow,smooth(-.58,-.06,shore)*.77+v*.12);
+    c=k.mix(c,C.foam,smooth(-.085,-.020,shore));c=k.mix(c,C.beach,smooth(-.015,.068,shore));
+    c=k.mix(c,C.grass,smooth(.055,.15,shore));c=k.mix(c,C.road,smooth(-.55,-.40,z));
+    c=k.mix(c,C.near,smooth(.53+.042*Math.sin(3*x),.80+.043*Math.cos(x),z));
+    c=c.map(q=>q*(.979+.029*v));
+    const wide=.29*Math.exp(-(((x+.31)/1.06)**2)-(((z+.23)/.43)**2));
+    return k.mix(c,C.shade,wide);
+  }
+
+  const normal=(x,z)=>k.unit([(height(x-.007,z)-height(x+.007,z))/.014,1,(height(x,z-.007)-height(x,z+.007))/.014]);
+  const top=k.grid(65,33,(u,v)=>{const t=u*Math.PI,x=-rx*Math.cos(t),z=zc+(2*v-1)*rz*Math.sin(t);return {p:[x,height(x,z),z],n:normal(x,z),c:landColor(x,z)};});k.shape(root,top,white);
+
+  /** Give the diorama a turned edge; the rim follows the water level around the back. */
+  function band(low,high,loRadius,hiRadius,bottom,topColor) {
+    const bottomC=k.tint(bottom),topC=k.tint(topColor);
+    const mesh=k.grid(1,100,(v,u)=>{
+      const t=TAU*u,c=Math.cos(t),s=Math.sin(t),r=loRadius+(hiRadius-loRadius)*v,x=rx*c,z=zc+rz*s;
+      const y=typeof high==='function'?high(x,z):high,dy=y-low;
+      return {p:[r*x,low+v*dy,zc+r*rz*s],n:k.unit([c/rx,-(hiRadius-loRadius)/(dy||1),s/rz]),c:k.mix(bottomC,topC,v)};
+    });k.shape(root,mesh,white);
+  }
+  band(-.317,-.284,.970,.992,'#335952','#426c60');
+  band(-.284,-.164,.992,1,'#547a68','#78957c');
+  band(-.164,-.148,1,1,'#d8aa67','#edcc92');
+  band(-.148,-.108,1,1.003,'#729680','#92ab90');
+  band(-.108,height,1.003,1,'#baa97f','#ddcda2');
+
+  /** Sharpen the darkest part of each tire contact without transparent, sorted geometry. */
+  function contact(x) {
+    const patch=k.grid(6,34,(r,u)=>{
+      const a=u*TAU,px=x+r*.31*Math.cos(a),pz=r*.118*Math.sin(a),fade=(1-r*r)**3;
+      return {p:[px,.0019,pz],n:[0,1,0],c:k.mix(landColor(px,pz),C.shade,.59*fade)};
+    });k.shape(root,patch,white);
+  }
+  contact(J.rear[0]);contact(J.front[0]);
+
+  const stone=k.grid(5,11,(v,u)=>{const h=(v-.5)*Math.PI,t=u*TAU,grain=1+.095*Math.sin(3*t+h)*Math.cos(2*h-t),n=[Math.cos(h)*Math.cos(t),Math.sin(h),Math.cos(h)*Math.sin(t)];return {p:k.mul(n,grain),n};});
+  /** Embed a weathered stone halfway into the local bank. */
+  function boulder(x,z,size,color,y=height(x,z)) {return k.shape(root,stone,color,[x,y,z],[.07,1.43*x,.11],size);}
+  for(const [x,z,s] of [[-1.84,-.67,.17],[-1.66,-.72,.105],[-1.59,-.65,.055],[.81,-.70,.095],[.95,-.73,.067],[1.35,-1.04,.17],[1.79,-.95,.13],[-1.84,.75,.095],[2.01,.59,.078]])boulder(x,z,[s*1.2,s*.57,s*.81],'#acaa8e');
+
+  /** Tiny distant stripes, railings and a warm lens make the landmark readable in profile. */
+  function lighthouse(x,z) {
+    boulder(x,z,[.36,.13,.24],'#aca384',-.034);boulder(x,z,[.30,.071,.21],'#a4b482',.037);
+    const pole=(y,h,r1,r2,color,s=14)=>k.rod(root,[x,y,z],[x,h,z],r1,color,r2,s);
+    pole(.078,.106,.153,.145,'#bcaa84');pole(.106,.285,.110,.100,'#f4e8c8');pole(.285,.401,.100,.093,'#ca7556');pole(.401,.547,.093,.083,'#f6e8c9');
+    pole(.547,.569,.108,.110,'#58756c');pole(.57,.651,.072,.070,'#f4cb75');
+    for(let i=0;i<6;i++){const a=i/6*TAU,dx=.073*Math.cos(a),dz=.073*Math.sin(a);k.rod(root,[x+dx,.57,z+dz],[x+dx,.652,z+dz],.006,'#608078',.006,6);}
+    pole(.646,.668,.089,.091,'#667a6c');pole(.668,.746,.105,.014,'#b96b4e');pole(.744,.78,.009,.005,'#63766b',8);
+    k.box(root,[x,.457,z+.090],[.034,.051,.009],'#688779');k.box(root,[x+.093,.204,z],[.009,.054,.034],'#6b8072');
+  }
+  lighthouse(1.59,-.92);
+
+  /** Use a curved hull and a pair of creased sails rather than camera-facing sprites. */
+  function dinghy() {
+    const boat=k.group(root),hull=k.grid(3,24,(v,u)=>{const t=u*TAU,wide=.25+.75*Math.sin(v*Math.PI*.64);return {p:[.216*wide*Math.cos(t),v*.058,.080*wide*Math.sin(t)],n:k.unit([Math.cos(t)*.43,-.38+.38*v,Math.sin(t)]),c:k.mix(k.tint('#5a7970'),k.tint('#b57d54'),v)};});k.shape(boat,hull,white);
+    k.ellipsoid(boat,[0,.055,0],[.203,.015,.074],'#d7bd8c');k.rod(boat,[-.011,.059,0],[-.012,.384,0],.0065,'#8e8768',.0045,7);
+    for(const [width,apex,color] of [[-.174,.366,'#fff1cd'],[.142,.301,'#e8b88d']]){
+      const sail=k.grid(4,4,(v,u)=>{const w=(1-v)*width,p=[-.013+w*u,.089+v*(apex-.089)+u*(1-v)*.004,.005+.032*Math.sin(u*Math.PI)*(1-v)];return {p,n:k.unit([-.13*Math.cos(u*Math.PI),.06,1])};});k.shape(boat,sail,color);
+    }
+    return boat;
+  }
+  const boat=dinghy();
+
+  /** Low tapered beach grasses add scale without hiding the bike in a rear view. */
+  function grassPatch(x,z,scale,seed) {
+    const ps=[],ns=[],cs=[],ix=[],startY=height(x,z);
+    for(let i=0;i<9;i++){
+      const t=i*2.40+seed,w=(.013+.004*Math.sin(t))*scale,dx=Math.cos(t),dz=Math.sin(t),s=.08*scale;
+      const h=scale*(.085+.072*(1+Math.sin(1.72*i+seed))*.5),base=[x+dx*.032,startY-.003,z+dz*.032],mid=[base[0]+dx*s*.37,startY+h*.63,base[2]+dz*s*.37],tip=[base[0]+dx*s,startY+h,base[2]+dz*s];
+      const edge=[dz*w,0,-dx*w],a=ps.length/3;
+      for(const [p,level] of [[k.sub(base,edge),0],[k.add(base,edge),0],[k.sub(mid,k.mul(edge,.68)),.65],[k.add(mid,k.mul(edge,.68)),.65],[tip,1]]){ps.push(...p);ns.push(...k.unit([dx*.54,.76,dz*.54]));cs.push(...k.mix(k.tint('#829c73'),k.tint(i%3?'#b5be87':'#d6c68b'),level));}
+      ix.push(a,a+1,a+2,a+2,a+1,a+3,a+2,a+3,a+4);
+    }
+    k.shape(root,k.meshData(ps,ix,ns,cs),white);
+  }
+  for(const [i,g] of [[-2.01,.70,1.02],[-1.70,1.00,.79],[-.98,1.22,.72],[.20,1.23,.70],[1.46,.96,.83],[2.06,.64,.81],[-1.73,-.65,.86],[-.48,-.72,.64],[.79,-.58,.83],[1.86,-.60,.78]].entries())grassPatch(...g,i*.91);
+  for(const [x,z,l] of [[-1.13,-1.30,.14],[-.74,-1.44,.09],[.25,-1.23,.19],[.47,-1.37,.13],[1.10,-1.21,.11],[-.20,-1.42,.125]]){
+    const ps=[[x-l,-.070,z],[x-l*.3,-.070,z-.009],[x+l*.62,-.070,z+.002],[x+l,-.070,z+.006],[x-l*.22,-.070,z+.005]];k.shape(root,k.meshData(ps.flat(),[0,1,4,1,2,4,2,3,4],ps.flatMap(()=>[0,1,0])),'#c8dbbd');
+  }
+
+  const lane=[];
+  for(let i=0;i<8;i++){
+    const node=k.group(root),far=i%2===1;k.ellipsoid(node,[0,0,0],[far?.066:.095,.0026,.009],far?'#d0bd90':'#f5dfb5');lane.push({node,base:(i>>1)*1.11+(far?.35:0),z:far?-.41:.44});
+  }
+
+  /** The lane passes under the tires at their true circumferential speed. */
+  return function moveSet(phase,time) {
+    k.place(boat,[-1.18,-.079+.008*Math.sin(time*1.69),-1.20],[.066*Math.sin(time*1.41),-.27,.044*Math.cos(time*1.23)]);
+    const period=4.44,d=phase*J.gear*J.wheelRadius;
+    for(const item of lane){const x=((item.base-d)%period+period)%period-period/2,fade=.045+.955*smooth(0,.19,period/2-Math.abs(x));k.place(item.node,[x,.004,item.z],[0,0,0],[fade,1,fade]);}
+  };
+}
+
+/** Wire the miniature studio to one animation clock and an independent orbit camera. */
+function openStudio() {
+  const id=name=>document.getElementById(name),stage=id('stage'),canvas=id('model'),shadow=id('floor-shadow');
+  const render=createRenderer(canvas),k=createKit(),root=k.group(),model=k.group(root);
+  const J={rear:[-.99,.52,0],front:[1.07,.52,0],wheelRadius:.52,hub:[-.04,.56,0],throw:.20,pedalZ:.30,seat:[-.47,1.38,0],grip:[.62,1.56,.30],gear:1.8};
+  const cycle=buildBicycle(k,model,J),rider=buildRider(k,model,J),coast=buildCoast(k,root,J);
+  const rad=Math.PI/180,tau=2*Math.PI,rpmBase=36,motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const views={studio:{yaw:26,pitch:14},front:{yaw:90,pitch:5.8},side:{yaw:0,pitch:5.8},back:{yaw:-90,pitch:5.8}};
+  const notes={studio:['斜前观察','腹斑贴着前腹的曲面，并不是一颗独立的白色球体。'],front:['正面观察','两只绿眼分列小脸两侧。宽肚、窄肩和短脚构成梨形轮廓。'],side:['侧面观察','小嘴略向前探，肚皮比胸口更圆。踝关节跟着踏板走，膝盖向前弯。'],back:['背面观察','从后脑到腰背是一条完整的黄色曲面，没有角、背刺或外凸的尾巴。']};
+  const viewButtons=[...document.querySelectorAll('[data-view]')],rateButtons=[...document.querySelectorAll('[data-rate]')];
+  const zoomSlider=id('zoom'),bearing=id('bearing'),needle=id('needle'),status=id('message');
+  let yaw=views.studio.yaw*rad,pitch=views.studio.pitch*rad,zoom=1,chosen='studio',orbit=false,flight=null;
+  let playing=!motion.matches,rate=1,time=0,last=null,lastPaint=-Infinity,handle=0,dirty=true,poseDirty=true;
+  let cssWidth=1,cssHeight=1,aspect=1,bearingText='',noteKey='';
+  const pointers=new Map(),phaseOf=t=>Math.PI/6+t*rpmBase*tau/60;
+
+  /** Drive both cranks, both legs and the passing road with exactly the same phase. */
+  function pose(t) {const a=phaseOf(t);cycle(a);rider(a,t);coast(a,t);}
+  const snapshot=k.seal(root,()=>pose(0));
+
+  /** Schedule a redraw even with a stopped pedal clock. */
+  function wake() {dirty=true;if(!handle&&!document.hidden)handle=requestAnimationFrame(tick);}
+
+  /** Keep a comfortable fit at home in portrait as well as landscape. */
+  function camera() {
+    const fov=33*rad,target=[-.02,1.29,-.06],spread=Math.max(4.19,5.55/aspect);
+    const d=spread/(2*Math.tan(fov/2))/zoom,c=Math.cos(pitch);
+    return {eye:k.add(target,[d*c*Math.sin(yaw),d*Math.sin(pitch),d*c*Math.cos(yaw)]),target,up:[0,1,0],near:.05,far:60,fov};
+  }
+
+  /** Project the plinth footprint onto the studio floor for a camera-correct soft shadow. */
+  function shadowPose(cam) {
+    const f=k.unit(k.sub(cam.target,cam.eye)),r=k.unit(k.cross(f,cam.up)),u=k.cross(r,f),lens=cssHeight/(2*Math.tan(cam.fov/2));
+    const project=p=>{const q=k.sub(p,cam.eye),z=k.dot(q,f);return [cssWidth/2+lens*k.dot(q,r)/z,cssHeight/2-lens*k.dot(q,u)/z];};
+    const y=-.34,center=project([-.03,y,-.09]),a=k.mul(k.sub(project([2.43,y,-.05]),project([-2.43,y,-.05])),.5),b=k.mul(k.sub(project([0,y,1.55]),project([0,y,-1.65])),.5);
+    const xx=a[0]*a[0]+b[0]*b[0],yy=a[1]*a[1]+b[1]*b[1],xy=a[0]*a[1]+b[0]*b[1],disc=Math.hypot(xx-yy,2*xy);
+    Object.assign(shadow.style,{left:`${center[0]}px`,top:`${center[1]}px`,width:`${2.4*Math.sqrt((xx+yy+disc)/2)}px`,height:`${2.55*Math.sqrt(Math.max(2,(xx+yy-disc)/2))}px`,transform:`translate(-50%,-50%) rotate(${Math.atan2(2*xy,xx-yy)/2}rad)`});
+  }
+
+  /** Update compass and observation notes only when their displayed values change. */
+  function updateCompass() {
+    const degree=(Math.round(yaw/rad)%360+360)%360,text=`方位 ${String(degree).padStart(3,'0')}°`;
+    if(text!==bearingText){bearingText=text;bearing.textContent=text;needle.setAttribute('transform',`rotate(${degree} 15 15)`);}
+    const facing=Math.sin(yaw),key=facing>.77?'front':facing<-.68?'back':Math.abs(facing)<.19?'side':'studio';
+    if(key!==noteKey){noteKey=key;id('note-view').textContent=notes[key][0];id('note-copy').textContent=notes[key][1];}
+  }
+
+  /** Traverse the shortest arc between presets, never rewinding the pedals. */
+  function stepFlight(stamp) {
+    if(!flight)return;
+    const v=k.clamp((stamp-flight.start)/400,0,1),s=v*v*(3-2*v);
+    yaw=flight.yaw0+flight.dy*s;pitch=flight.pitch0+(flight.pitch1-flight.pitch0)*s;
+    if(v===1)flight=null;dirty=true;
+  }
+
+  /** Stop requesting frames when both the camera and the model are still. */
+  function tick(stamp) {
+    handle=0;const dt=last===null?0:Math.min(.18,Math.max(0,(stamp-last)/1000));last=stamp;
+    if(playing&&dt){time+=dt*rate;poseDirty=true;dirty=true;}
+    if(orbit&&dt){yaw+=dt*.31;dirty=true;}
+    stepFlight(stamp);
+    const interval=render.kind==='canvas'?1000/27:1000/64;
+    if(dirty&&(stamp-lastPaint>=interval || (!playing&&!orbit&&!flight))){
+      if(poseDirty){pose(time);poseDirty=false;}
+      const cam=camera();render.render(snapshot(),cam);shadowPose(cam);updateCompass();dirty=false;lastPaint=stamp;
+    }
+    if(playing||orbit||flight||dirty){if(!document.hidden)handle=requestAnimationFrame(tick);}else last=null;
+  }
+
+  /** Change resolution, not camera aspect, when falling back to software rendering. */
+  function resize() {
+    const rect=stage.getBoundingClientRect();cssWidth=Math.max(1,rect.width);cssHeight=Math.max(1,rect.height);aspect=cssWidth/cssHeight;
+    const dpr=render.kind==='webgl'?Math.min(devicePixelRatio||1,1.85):Math.min(devicePixelRatio||1,1.16,920/cssWidth);
+    const w=Math.max(1,Math.round(cssWidth*dpr)),h=Math.max(1,Math.round(cssHeight*dpr));
+    if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;wake();
+  }
+
+  /** Reflect both motion state and cadence without announcing every animation frame. */
+  function playback(announce=false) {
+    id('play-text').textContent=playing?'暂停骑行':'继续骑行';id('play').setAttribute('aria-label',playing?'暂停骑行':'继续骑行');
+    id('play-icon').setAttribute('d',playing?'M3 2h3.4v12H3Zm6.6 0H13v12H9.6Z':'M3 1.4 14 8 3 14.6Z');
+    id('cadence').textContent=playing?`${Math.round(rpmBase*rate)} RPM`:'静帧观察';id('cadence').classList.toggle('still',!playing);
+    for(const b of rateButtons)b.setAttribute('aria-pressed',String(Number(b.dataset.rate)===rate));
+    if(announce)status.textContent=playing?`正在骑行，${rate} 倍速。`:'骑行已暂停，仍可转动镜头。';wake();
+  }
+  const togglePlay=()=>{playing=!playing;last=null;playback(true);};
+
+  /** Separate camera automation from rider playback. */
+  function auto(value) {orbit=value;id('orbit').setAttribute('aria-pressed',String(value));}
+  /** Keep preset selection truthful after a manual camera move. */
+  function markView(key) {chosen=key;for(const b of viewButtons)b.setAttribute('aria-pressed',String(b.dataset.view===chosen));}
+  /** Hand control back from a preset transition or a turntable rotation. */
+  function manual() {auto(false);flight=null;markView('');}
+
+  /** Clamp elevation above the table, but allow any number of horizontal revolutions. */
+  function turn(dx,dy) {manual();yaw-=dx*.0080;pitch=k.clamp(pitch+dy*.0066,2.5*rad,70*rad);wake();}
+  /** Share one clamped lens setting across wheel, pinch, keyboard, and slider. */
+  function magnify(amount) {zoom=k.clamp(amount,.72,1.78);const pct=Math.round(zoom*100);zoomSlider.value=String(pct);id('zoom-out').textContent=`${pct}%`;wake();}
+
+  /** Select an analytic orbit camera; reduced-motion users get an instant cut. */
+  function preset(key,home=false) {
+    const v=views[key],dest=v.yaw*rad,dy=Math.atan2(Math.sin(dest-yaw),Math.cos(dest-yaw));
+    auto(false);markView(key);if(home)magnify(1);
+    if(motion.matches){flight=null;yaw+=dy;pitch=v.pitch*rad;}else flight={start:performance.now(),yaw0:yaw,pitch0:pitch,dy,pitch1:v.pitch*rad};
+    status.textContent=`${home?'镜头已复位':viewButtons.find(b=>b.dataset.view===key).textContent+'视角'}。`;wake();
+  }
+
+  const distance=()=>{const [a,b]=pointers.values();return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;};
+  canvas.addEventListener('pointerdown',e=>{
+    if(e.button!==0||pointers.size>=2)return;
+    canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.classList.add('dragging');
+    if(orbit||flight){manual();wake();}
+  });
+  canvas.addEventListener('pointermove',e=>{
+    const prev=pointers.get(e.pointerId);if(!prev)return;
+    const oldDistance=distance(),next={x:e.clientX,y:e.clientY};pointers.set(e.pointerId,next);
+    if(pointers.size===1)turn(next.x-prev.x,next.y-prev.y);else if(oldDistance>3&&distance()>3)magnify(zoom*distance()/oldDistance);
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{pointers.delete(e.pointerId);if(!pointers.size)canvas.classList.remove('dragging');});
+  canvas.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?cssHeight:1);magnify(zoom*Math.exp(-k.clamp(dy,-240,240)*.00135));},{passive:false});
+  for(const b of viewButtons)b.addEventListener('click',()=>preset(b.dataset.view));
+  for(const b of rateButtons)b.addEventListener('click',()=>{rate=Number(b.dataset.rate);playback(true);});
+  id('play').addEventListener('click',togglePlay);id('home').addEventListener('click',()=>preset('studio',true));
+  id('orbit').addEventListener('click',()=>{flight=null;auto(!orbit);if(orbit)markView('');status.textContent=orbit?'自动环绕已开启。':'自动环绕已关闭。';wake();});
+  id('closer').addEventListener('click',()=>magnify(zoom+.12));id('farther').addEventListener('click',()=>magnify(zoom-.12));zoomSlider.addEventListener('input',()=>magnify(Number(zoomSlider.value)/100));
+  const keys={ArrowLeft:()=>turn(12,0),ArrowRight:()=>turn(-12,0),ArrowUp:()=>turn(0,9),ArrowDown:()=>turn(0,-9),'+':()=>magnify(zoom+.08),'=':()=>magnify(zoom+.08),'-':()=>magnify(zoom-.08),r:()=>preset('studio',true),R:()=>preset('studio',true),' ':togglePlay};
+  canvas.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!Object.hasOwn(keys,e.key))return;e.preventDefault();if(e.key!==' '||!e.repeat)keys[e.key]();});
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(handle);handle=0;last=null;if(!document.hidden)wake();});
+  motion.addEventListener('change',e=>{if(e.matches){playing=false;auto(false);flight=null;playback();}});
+  id('engine').textContent=render.kind==='webgl'?'WEBGL / 本地渲染':'CANVAS 3D / 本地渲染';
+  new ResizeObserver(resize).observe(stage);resize();playback();
+}
+try {openStudio();}catch(error){document.getElementById('fault').hidden=false;console.error(error);}
+
+})();
+</script>
+</body></html>

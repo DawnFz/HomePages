@@ -1,0 +1,13 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
+const entry = path.resolve(__dirname, '..', 'nailong-coastal-ride-3d.html');
+const markup = read('studio.template.html'), slot = '<!-- INLINE_MODEL -->';
+const sources = ['geometry.js', 'renderer.js', 'bicycle.js', 'rider.js', 'coast.js', 'studio.js'];
+const script = `(() => {\n'use strict';\n${sources.map(read).join('\n')}\n})();`;
+if (markup.split(slot).length !== 2 || /<\/script[\s>]/i.test(script)) throw new Error('Invalid inline-script boundary.');
+new vm.Script(script, {filename: 'model-studio'});
+fs.writeFileSync(entry, markup.replace(slot, () => `<script>\n${script}\n</script>`), 'utf8');
+console.log(`Bundled ${sources.length} local sources; JavaScript syntax verified; ${fs.statSync(entry).size} bytes.\n${entry}`);
