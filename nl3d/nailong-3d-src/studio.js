@@ -14,8 +14,11 @@ function openStudio() {
   let cssWidth=1,cssHeight=1,aspect=1,bearingText='',noteKey='';
   const pointers=new Map(),phaseOf=t=>Math.PI/6+t*rpmBase*tau/60;
 
-  /** Drive both cranks, both legs and the passing road with exactly the same phase. */
-  function pose(t) {const a=phaseOf(t);cycle(a);rider(a,t);coast(a,t);}
+  const voice=id('laugh-audio'),sound=id('sound-toggle'),warning=id('sound-warning');
+  const laugh=createLaughTrack(voice,laughCues,failed=>{warning.hidden=!failed;});
+
+  /** The wheels share the pedal clock; the upper body follows the original soundtrack. */
+  function pose(t) {const a=phaseOf(t);cycle(a);rider(a,t,laugh.state);coast(a,t);}
   const snapshot=k.seal(root,()=>pose(0));
 
   /** Schedule a redraw even with a stopped pedal clock. */
@@ -56,7 +59,7 @@ function openStudio() {
   /** Stop requesting frames when both the camera and the model are still. */
   function tick(stamp) {
     handle=0;const dt=last===null?0:Math.min(.18,Math.max(0,(stamp-last)/1000));last=stamp;
-    if(playing&&dt){time+=dt*rate;poseDirty=true;dirty=true;}
+    if(playing&&dt){time+=dt*rate;laugh.advance(dt);poseDirty=true;dirty=true;}
     if(orbit&&dt){yaw+=dt*.31;dirty=true;}
     stepFlight(stamp);
     const interval=render.kind==='canvas'?1000/27:1000/64;
@@ -81,7 +84,10 @@ function openStudio() {
     id('play-icon').setAttribute('d',playing?'M3 2h3.4v12H3Zm6.6 0H13v12H9.6Z':'M3 1.4 14 8 3 14.6Z');
     id('cadence').textContent=playing?`${Math.round(rpmBase*rate)} RPM`:'静帧观察';id('cadence').classList.toggle('still',!playing);
     for(const b of rateButtons)b.setAttribute('aria-pressed',String(Number(b.dataset.rate)===rate));
-    if(announce)status.textContent=playing?`正在骑行，${rate} 倍速。`:'骑行已暂停，仍可转动镜头。';wake();
+    stage.classList.toggle('laughing',rate===1.5);
+    id('take-label').textContent=rate===1.5?'原声特写 / 捧腹大笑':'PLATE / 360°';
+    laugh.setRunning(playing&&!document.hidden);
+    if(announce)status.textContent=!playing?'骑行和原声已暂停，仍可转动镜头。':rate===1.5?'1.5 倍速：双手离把捧腹，跟随视频原声大笑。':`正在骑行，${rate} 倍速。`;wake();
   }
   const togglePlay=()=>{playing=!playing;last=null;playback(true);};
 
@@ -119,13 +125,26 @@ function openStudio() {
   for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{pointers.delete(e.pointerId);if(!pointers.size)canvas.classList.remove('dragging');});
   canvas.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?cssHeight:1);magnify(zoom*Math.exp(-k.clamp(dy,-240,240)*.00135));},{passive:false});
   for(const b of viewButtons)b.addEventListener('click',()=>preset(b.dataset.view));
-  for(const b of rateButtons)b.addEventListener('click',()=>{rate=Number(b.dataset.rate);playback(true);});
+  /** The laugh button is an explicit play gesture, including when inspecting a still frame. */
+  function chooseRate(next) {
+    const replay=next===1.5&&rate===next;rate=next;
+    if(next===1.5&&!playing){playing=true;last=null;}
+    laugh.select(next===1.5,playing&&!document.hidden,replay);
+    playback(true);
+  }
+  for(const b of rateButtons)b.addEventListener('click',()=>chooseRate(Number(b.dataset.rate)));
+  warning.addEventListener('click',()=>laugh.retry());
+  sound.addEventListener('click',()=>{
+    voice.muted=!voice.muted;sound.setAttribute('aria-pressed',String(voice.muted));
+    sound.title=voice.muted?'打开原声':'静音原声';sound.setAttribute('aria-label',sound.title);
+    if(!voice.muted)laugh.retry();
+  });
   id('play').addEventListener('click',togglePlay);id('home').addEventListener('click',()=>preset('studio',true));
   id('orbit').addEventListener('click',()=>{flight=null;auto(!orbit);if(orbit)markView('');status.textContent=orbit?'自动环绕已开启。':'自动环绕已关闭。';wake();});
   id('closer').addEventListener('click',()=>magnify(zoom+.12));id('farther').addEventListener('click',()=>magnify(zoom-.12));zoomSlider.addEventListener('input',()=>magnify(Number(zoomSlider.value)/100));
   const keys={ArrowLeft:()=>turn(12,0),ArrowRight:()=>turn(-12,0),ArrowUp:()=>turn(0,9),ArrowDown:()=>turn(0,-9),'+':()=>magnify(zoom+.08),'=':()=>magnify(zoom+.08),'-':()=>magnify(zoom-.08),r:()=>preset('studio',true),R:()=>preset('studio',true),' ':togglePlay};
   canvas.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!Object.hasOwn(keys,e.key))return;e.preventDefault();if(e.key!==' '||!e.repeat)keys[e.key]();});
-  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(handle);handle=0;last=null;if(!document.hidden)wake();});
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(handle);handle=0;last=null;laugh.setRunning(playing&&!document.hidden);if(!document.hidden)wake();});
   motion.addEventListener('change',e=>{if(e.matches){playing=false;auto(false);flight=null;playback();}});
   id('engine').textContent=render.kind==='webgl'?'WEBGL / 本地渲染':'CANVAS 3D / 本地渲染';
   new ResizeObserver(resize).observe(stage);resize();playback();
